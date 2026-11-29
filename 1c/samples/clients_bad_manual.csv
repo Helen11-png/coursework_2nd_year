@@ -1,0 +1,6 @@
+email;full_name;consent;consent_date;segments
+manual.consent.empty@example.com;Олег Ершов;;2026-07-01;
+manual.consent.da@example.com;Олег Ершов;да;2026-07-01;
+manual.date.ru@example.com;Олег Ершов;true;15.09.2026;
+manual.columns@example.com;Олег Ершов;true
+manual.segments.semicolon@example.com;Олег Ершов;true;2026-07-01;VIP;Москва

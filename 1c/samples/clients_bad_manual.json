@@ -1,0 +1,29 @@
+[
+  {
+    "email": "manual.consent.string@example.com",
+    "full_name": "Олег Ершов",
+    "consent": "true",
+    "consent_date": "2026-07-01",
+    "segments": []
+  },
+  {
+    "full_name": "Олег Ершов",
+    "consent": true,
+    "consent_date": "2026-07-01",
+    "segments": []
+  },
+  {
+    "email": "manual.segments.string@example.com",
+    "full_name": "Олег Ершов",
+    "consent": true,
+    "consent_date": "2026-07-01",
+    "segments": "VIP|Москва"
+  },
+  {
+    "email": "manual.date.ru@example.com",
+    "full_name": "Олег Ершов",
+    "consent": true,
+    "consent_date": "15.09.2026",
+    "segments": []
+  }
+]

@@ -1,0 +1,64 @@
+{
+  "importBatchId": 2,
+  "requestId": "3f0c9a52-7d1e-4b8a-9c3e-1a2b3c4d5e6f",
+  "dryRun": false,
+  "totalRows": 18,
+  "acceptedRows": 9,
+  "rejectedRows": 9,
+  "errors": [
+    {
+      "index": 1,
+      "email": null,
+      "code": "EMAIL_REQUIRED",
+      "message": "Не указан email"
+    },
+    {
+      "index": 2,
+      "email": "ivan.sokolovexample.com",
+      "code": "EMAIL_INVALID",
+      "message": "Неверный формат email"
+    },
+    {
+      "index": 3,
+      "email": "olga petrova@example.com",
+      "code": "EMAIL_INVALID",
+      "message": "Неверный формат email"
+    },
+    {
+      "index": 5,
+      "email": "nina@@example.com",
+      "code": "EMAIL_INVALID",
+      "message": "Неверный формат email"
+    },
+    {
+      "index": 6,
+      "email": "kirill.belov@",
+      "code": "EMAIL_INVALID",
+      "message": "Неверный формат email"
+    },
+    {
+      "index": 8,
+      "email": "duplicate.same@example.com",
+      "code": "EMAIL_DUPLICATE_IN_REQUEST",
+      "message": "Email уже встречается выше в этом запросе"
+    },
+    {
+      "index": 10,
+      "email": "case.test@example.com",
+      "code": "EMAIL_DUPLICATE_IN_REQUEST",
+      "message": "Email уже встречается выше в этом запросе"
+    },
+    {
+      "index": 11,
+      "email": "Aleksandr.Ivanov@EXAMPLE.com",
+      "code": "EMAIL_ALREADY_EXISTS",
+      "message": "Клиент с таким email уже есть"
+    },
+    {
+      "index": 14,
+      "email": "long.name@example.com",
+      "code": "NAME_TOO_LONG",
+      "message": "Имя длиннее 200 символов"
+    }
+  ]
+}
