@@ -1,6 +1,7 @@
 package com.mailforge.backend;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -16,7 +17,9 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
+import com.mailforge.backend.auth.AppUser;
 import com.mailforge.backend.template.Template;
 import com.mailforge.backend.template.TemplateRepository;
 
@@ -47,6 +50,11 @@ class TemplateApiTest {
         adminId = jdbc.queryForObject("SELECT id FROM users WHERE email = ?", Long.class, ADMIN_LOGIN);
     }
 
+    /** Запрос от имени вошедшего администратора. */
+    private RequestPostProcessor asAdmin() {
+        return user(new AppUser(adminId, ADMIN_LOGIN, "n/a", "Администратор", "ADMIN", true));
+    }
+
     private Template save(String name, String html) {
         return repository.saveAndFlush(new Template(name, html, adminId));
     }
@@ -54,8 +62,8 @@ class TemplateApiTest {
     // ---------- POST /api/templates ----------
 
     @Test
-    void createSavesTemplateOwnedByDefaultAdmin() throws Exception {
-        mockMvc.perform(post("/api/templates")
+    void createSavesTemplateOwnedByCurrentUser() throws Exception {
+        mockMvc.perform(post("/api/templates").with(asAdmin())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"name": "Welcome", "htmlBody": "<h1>Hello</h1>"}
@@ -73,7 +81,7 @@ class TemplateApiTest {
 
     @Test
     void createRejectsBlankFields() throws Exception {
-        mockMvc.perform(post("/api/templates")
+        mockMvc.perform(post("/api/templates").with(asAdmin())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"name": "", "htmlBody": ""}
@@ -86,13 +94,22 @@ class TemplateApiTest {
         assertThat(count).isZero();
     }
 
+    // ---------- без входа ----------
+
+    @Test
+    void requestWithoutLoginReturns401() throws Exception {
+        mockMvc.perform(get("/api/templates"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("UNAUTHORIZED"));
+    }
+
     // ---------- GET /api/templates ----------
 
     @Test
     void listReturnsTemplatesWithoutHtmlBody() throws Exception {
         save("Welcome", "<h1>Hello</h1>");
 
-        mockMvc.perform(get("/api/templates"))
+        mockMvc.perform(get("/api/templates").with(asAdmin()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1))
                 .andExpect(jsonPath("$[0].name").value("Welcome"))
@@ -105,7 +122,7 @@ class TemplateApiTest {
     void getReturnsTemplateWithHtmlBody() throws Exception {
         Template saved = save("Welcome", "<h1>Hello</h1>");
 
-        mockMvc.perform(get("/api/templates/{id}", saved.getId()))
+        mockMvc.perform(get("/api/templates/{id}", saved.getId()).with(asAdmin()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("Welcome"))
                 .andExpect(jsonPath("$.htmlBody").value("<h1>Hello</h1>"));
@@ -113,7 +130,7 @@ class TemplateApiTest {
 
     @Test
     void getMissingTemplateReturns404() throws Exception {
-        mockMvc.perform(get("/api/templates/{id}", 999999))
+        mockMvc.perform(get("/api/templates/{id}", 999999).with(asAdmin()))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("NOT_FOUND"));
     }
@@ -124,7 +141,7 @@ class TemplateApiTest {
     void updateChangesNameAndBody() throws Exception {
         Template saved = save("Old name", "<p>old</p>");
 
-        mockMvc.perform(put("/api/templates/{id}", saved.getId())
+        mockMvc.perform(put("/api/templates/{id}", saved.getId()).with(asAdmin())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"name": "New name", "htmlBody": "<p>new</p>"}
@@ -144,7 +161,7 @@ class TemplateApiTest {
         saved.setArchived(true);
         repository.saveAndFlush(saved);
 
-        mockMvc.perform(put("/api/templates/{id}", saved.getId())
+        mockMvc.perform(put("/api/templates/{id}", saved.getId()).with(asAdmin())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"name": "New name", "htmlBody": "<p>new</p>"}
@@ -159,15 +176,15 @@ class TemplateApiTest {
     void archiveHidesTemplateFromDefaultList() throws Exception {
         Template saved = save("Welcome", "<h1>Hello</h1>");
 
-        mockMvc.perform(post("/api/templates/{id}/archive", saved.getId()))
+        mockMvc.perform(post("/api/templates/{id}/archive", saved.getId()).with(asAdmin()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.archived").value(true));
 
-        mockMvc.perform(get("/api/templates"))
+        mockMvc.perform(get("/api/templates").with(asAdmin()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(0));
 
-        mockMvc.perform(get("/api/templates").param("includeArchived", "true"))
+        mockMvc.perform(get("/api/templates").param("includeArchived", "true").with(asAdmin()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1));
     }
