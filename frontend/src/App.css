@@ -266,3 +266,12 @@
     font-weight: 600;
   }
 }
+
+.main-content {
+  color: #383838;
+}
+
+.main-content .page-heading h1,
+.main-content .page-heading p {
+  color: #383838;
+}
