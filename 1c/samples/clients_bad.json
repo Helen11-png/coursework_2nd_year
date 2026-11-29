@@ -1,0 +1,147 @@
+[
+  {
+    "email": null,
+    "full_name": "Пётр Ёлкин",
+    "consent": true,
+    "consent_date": "2026-03-10",
+    "segments": [
+      "Новые"
+    ]
+  },
+  {
+    "email": "ivan.sokolovexample.com",
+    "full_name": "Иван Соколов",
+    "consent": true,
+    "consent_date": "2026-04-01",
+    "segments": []
+  },
+  {
+    "email": "olga petrova@example.com",
+    "full_name": "Ольга Петрова",
+    "consent": true,
+    "consent_date": "2026-04-02",
+    "segments": []
+  },
+  {
+    "email": " pavel.orlov@example.com ",
+    "full_name": "Павел Орлов",
+    "consent": true,
+    "consent_date": "2026-04-03",
+    "segments": [
+      "Москва"
+    ]
+  },
+  {
+    "email": "nina@@example.com",
+    "full_name": "Нина Зайцева",
+    "consent": true,
+    "consent_date": "2026-04-04",
+    "segments": []
+  },
+  {
+    "email": "kirill.belov@",
+    "full_name": "Кирилл Белов",
+    "consent": true,
+    "consent_date": "2026-04-05",
+    "segments": []
+  },
+  {
+    "email": "duplicate.same@example.com",
+    "full_name": "Роман Гусев",
+    "consent": true,
+    "consent_date": "2026-05-01",
+    "segments": [
+      "VIP"
+    ]
+  },
+  {
+    "email": "duplicate.same@example.com",
+    "full_name": "Роман Гусев (повтор)",
+    "consent": true,
+    "consent_date": "2026-05-02",
+    "segments": [
+      "Новые"
+    ]
+  },
+  {
+    "email": "Case.Test@Example.com",
+    "full_name": "Вера Комарова",
+    "consent": true,
+    "consent_date": "2026-05-03",
+    "segments": []
+  },
+  {
+    "email": "case.test@example.com",
+    "full_name": "Вера Комарова",
+    "consent": true,
+    "consent_date": "2026-05-04",
+    "segments": []
+  },
+  {
+    "email": "Aleksandr.Ivanov@EXAMPLE.com",
+    "full_name": "Александр Иванов",
+    "consent": true,
+    "consent_date": "2026-05-05",
+    "segments": []
+  },
+  {
+    "email": "no.consent@example.com",
+    "full_name": "Григорий Никитин",
+    "consent": false,
+    "consent_date": null,
+    "segments": [
+      "Москва"
+    ]
+  },
+  {
+    "email": "consent.false.date@example.com",
+    "full_name": "Лидия Медведева",
+    "consent": false,
+    "consent_date": "2026-02-14",
+    "segments": []
+  },
+  {
+    "email": "long.name@example.com",
+    "full_name": "Константинопольская Христорождественская Александра-Мария Елизавета Владимировна фон Штрассенбург-Преображенская Константинопольская Христорождественская Александра-Мария Елизавета Владимировна фон Штрассенбург-Преображенская Константинопольская Хрис",
+    "consent": true,
+    "consent_date": "2026-06-01",
+    "segments": []
+  },
+  {
+    "email": "name200@example.com",
+    "full_name": "Константинопольская Христорождественская Александра-Мария Елизавета Владимировна фон Штрассенбург-Преображенская Константинопольская Христорождественская Александра-Мария Елизавета Владимировна фон Шт",
+    "consent": true,
+    "consent_date": "2026-06-02",
+    "segments": []
+  },
+  {
+    "email": "quotes.semicolon@example.com",
+    "full_name": "Анна \"Аня\" Кузнецова; отдел продаж",
+    "consent": true,
+    "consent_date": "2026-06-03",
+    "segments": [
+      "VIP"
+    ]
+  },
+  {
+    "email": "many.segments@example.com",
+    "full_name": "Степан Широков",
+    "consent": true,
+    "consent_date": "2026-06-04",
+    "segments": [
+      "VIP",
+      "Москва",
+      "Новые",
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "yo.cyrillic@example.com",
+    "full_name": "Фёкла Ёжикова-Щукина",
+    "consent": true,
+    "consent_date": "2026-06-05",
+    "segments": [
+      "Санкт-Петербург"
+    ]
+  }
+]
