@@ -1,12 +1,20 @@
-# Общие настройки. Секреты берутся из переменных окружения,
+# Общие настройки. Секреты берутся из переменных окружения или из infra/.env,
 # после двоеточия стоят значения по умолчанию для локальной разработки.
 spring:
   application:
     name: mailforge-backend
+  config:
+    import:
+      # При локальном запуске подтягиваем infra/.env (из папки backend/ или из корня репозитория).
+      # optional: если файла нет (например, в Docker), это не ошибка.
+      - optional:file:../infra/.env[.properties]
+      - optional:file:./infra/.env[.properties]
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/mailforge}
-    username: ${DB_USER:mailforge}
-    password: ${DB_PASSWORD:change_me}
+    # В Docker URL, пользователь и пароль приходят из docker-compose (DB_URL, DB_USER, DB_PASSWORD).
+    # Локально они собираются из тех же переменных, что использует Docker (infra/.env).
+    url: ${DB_URL:jdbc:postgresql://localhost:${DB_PORT:5432}/${POSTGRES_DB:mailforge}}
+    username: ${DB_USER:${POSTGRES_USER:mailforge}}
+    password: ${DB_PASSWORD:${POSTGRES_PASSWORD:change_me}}
   jpa:
     hibernate:
       ddl-auto: validate        # схему создаёт только Flyway, Hibernate лишь проверяет совпадение
@@ -27,8 +35,3 @@ management:                      # Actuator: наружу только health и
     health:
       probes:
         enabled: true
-
-app:
-  admin:                         # первый администратор (создаётся при первом запуске, блок 2)
-    login: ${ADMIN_LOGIN:admin}
-    password: ${ADMIN_PASSWORD:change_me_too}
