@@ -1,33 +1,21 @@
 package com.mailforge.backend.template;
 
-import java.util.List;
-
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.jdbc.core.JdbcTemplate;
+import com.mailforge.backend.auth.AppUser;
+import com.mailforge.backend.common.ApiException;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
-/**
- * Возвращает id текущего пользователя. Входа пока нет, поэтому это администратор по умолчанию
- * (его логин лежит в users.email). Когда появится вход, заменить реализацию на пользователя из сессии.
- */
+/** Возвращает id вошедшего пользователя (берётся из сессии, см. пакет auth). */
 @Component
 public class CurrentUserProvider {
 
-    private final JdbcTemplate jdbc;
-    private final String adminLogin;
-
-    public CurrentUserProvider(JdbcTemplate jdbc, @Value("${ADMIN_LOGIN:admin}") String adminLogin) {
-        this.jdbc = jdbc;
-        this.adminLogin = adminLogin;
-    }
-
     public Long currentUserId() {
-        List<Long> ids = jdbc.queryForList("SELECT id FROM users WHERE email = ?", Long.class, adminLogin);
-        if (ids.isEmpty()) {
-            // Ошибка настройки, а не пользователя: клиент получит общий INTERNAL_ERROR, детали попадут в лог
-            throw new IllegalStateException(
-                    "Администратор по умолчанию '" + adminLogin + "' не найден в таблице users");
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication != null && authentication.getPrincipal() instanceof AppUser user) {
+            return user.getId();
         }
-        return ids.get(0);
+        throw new ApiException(HttpStatus.UNAUTHORIZED, "UNAUTHORIZED", "Требуется вход в систему");
     }
 }
