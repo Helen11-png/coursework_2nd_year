@@ -39,10 +39,8 @@ docker compose ps           # статус db должен быть healthy
 ```bash
 ./mvnw spring-boot:run          # Windows PowerShell: .\mvnw spring-boot:run
 ```
-Если порт базы не 5432, перед запуском задайте адрес (PowerShell):
-```powershell
-$env:DB_URL="jdbc:postgresql://localhost:5433/mailforge"
-```
+Приложение само читает настройки из `infra/.env` (порт базы, пользователь, пароль), задавать
+переменные вручную не нужно. Запускайте из папки `backend/`.
 Пароль и пользователь по умолчанию: `mailforge` / `change_me`. В `infra/.env` должен быть тот же `POSTGRES_PASSWORD`.
 
 ## 4. Проверить
