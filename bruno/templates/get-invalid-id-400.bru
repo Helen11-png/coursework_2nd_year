@@ -1,0 +1,20 @@
+meta {
+  name: Get invalid id (400)
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/api/templates/abc
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+  res.body.code: eq INVALID_PARAMETER
+}
+
+docs {
+  Пример ошибки: id не число. 400 INVALID_PARAMETER.
+}

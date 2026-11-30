@@ -1,0 +1,27 @@
+meta {
+  name: Update archived (409)
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{baseUrl}}/api/templates/{{templateId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Should not change",
+    "htmlBody": "<p>nope</p>"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.code: eq TEMPLATE_ARCHIVED
+}
+
+docs {
+  Пример ошибки: изменение архивного шаблона. Выполнять после Archive.
+}

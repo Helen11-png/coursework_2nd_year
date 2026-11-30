@@ -50,4 +50,7 @@ public class TemplateController {
     public TemplateDetails archive(@PathVariable Long id) {
         return service.archive(id);
     }
+
+    @PostMapping("/{id}/restore")
+    public TemplateDetails restore(@PathVariable Long id) { return service.restore(id); }
 }

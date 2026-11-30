@@ -1,0 +1,28 @@
+meta {
+  name: Update
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/api/templates/{{templateId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Welcome email v2",
+    "htmlBody": "<h1>Hello again!</h1>"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.name: eq Welcome email v2
+}
+
+docs {
+  Изменение названия и тела. Версии при редактировании не создаются.
+  Архивный шаблон изменить нельзя (409 TEMPLATE_ARCHIVED).
+}

@@ -188,4 +188,28 @@ class TemplateApiTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1));
     }
+
+    // ---------- POST /api/templates/{id}/restore ----------
+
+    @Test
+    void restoreReturnsTemplateFromArchive() throws Exception {
+        Template saved = save("Welcome", "<h1>Hello</h1>");
+        saved.setArchived(true);
+        repository.saveAndFlush(saved);
+
+        mockMvc.perform(post("/api/templates/{id}/restore", saved.getId()).with(asAdmin()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.archived").value(false));
+
+        mockMvc.perform(get("/api/templates").with(asAdmin()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1));
+    }
+
+    @Test
+    void restoreMissingTemplateReturns404() throws Exception {
+        mockMvc.perform(post("/api/templates/{id}/restore", 999999).with(asAdmin()))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("NOT_FOUND"));
+    }
 }
