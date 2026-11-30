@@ -1,5 +1,11 @@
 name: Mirror to GitVerse
 
+# Зеркало: после каждого изменения main копируем его в GitVerse (ветка master).
+# Нужны (Settings -> Secrets and variables -> Actions):
+#   секрет    GITVERSE_TOKEN  токен доступа GitVerse (с правом записи в репозиторий)
+#   переменная GITVERSE_USER  логин в GitVerse, например alena_nikitinskaya
+#   переменная GITVERSE_REPO  репозиторий, например alena_nikitinskaya/template
+#   переменная GITVERSE_BRANCH  (необязательно) ветка на GitVerse, по умолчанию master
 on:
   push:
     branches: [main]
@@ -26,13 +32,12 @@ jobs:
           GITVERSE_BRANCH: ${{ vars.GITVERSE_BRANCH }}
         run: |
           set -euo pipefail
-          if [ -z "${c2473b2910a8d9579ab64a03af40c6d18ab76064}" ] || [ -z "${alena_nikitinskaya}" ] || [ -z "${alena_nikitinskaya/template}" ]; then
+          if [ -z "${GITVERSE_TOKEN}" ] || [ -z "${GITVERSE_USER}" ] || [ -z "${GITVERSE_REPO}" ]; then
             echo "Не заданы GITVERSE_TOKEN / GITVERSE_USER / GITVERSE_REPO, зеркало пропущено"
             exit 1
           fi
           BRANCH="${GITVERSE_BRANCH:-master}"
           git push --force \
-            "https://${alena_nikitinskaya}:${c2473b2910a8d9579ab64a03af40c6d18ab76064}@gitverse.ru/${alena_nikitinskaya/template}.git" \
+            "https://${GITVERSE_USER}:${GITVERSE_TOKEN}@gitverse.ru/${GITVERSE_REPO}.git" \
             "HEAD:refs/heads/${BRANCH}"
-          echo "Готово: main -> ${alena_nikitinskaya/template}:${BRANCH}"
-
+          echo "Готово: main -> ${GITVERSE_REPO}:${BRANCH}"
