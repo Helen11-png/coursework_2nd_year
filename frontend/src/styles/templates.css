@@ -284,3 +284,23 @@
 .template-form textarea[aria-invalid="true"] {
   border-color: #b4232e;
 }
+
+/* Кнопка восстановления шаблона */
+.template-restore-button {
+  background-color: #c5e91c;
+  color: #383838;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.template-restore-button:hover {
+  background-color: #b4d619;
+}
+
+.template-restore-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

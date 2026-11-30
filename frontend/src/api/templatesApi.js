@@ -34,3 +34,9 @@ export function archiveTemplate(id) {
     method: "POST",
   });
 }
+
+export function restoreTemplate(id) {
+  return apiRequest(`/templates/${encodeURIComponent(id)}/restore`, {
+    method: "POST",
+  });
+}
