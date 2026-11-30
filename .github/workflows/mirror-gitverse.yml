@@ -2,9 +2,9 @@ name: Mirror to GitVerse
 
 # Зеркало: после каждого изменения main копируем его в GitVerse (ветка master).
 # Нужны (Settings -> Secrets and variables -> Actions):
-#   секрет    GITVERSE_TOKEN  токен доступа GitVerse (с правом записи в репозиторий)
-#   переменная GITVERSE_USER  логин в GitVerse, например alena_nikitinskaya
-#   переменная GITVERSE_REPO  репозиторий, например alena_nikitinskaya/template
+#   секрет     GITVERSE_TOKEN   токен доступа GitVerse (с правом записи)
+#   переменная GITVERSE_USER    логин в GitVerse
+#   переменная GITVERSE_REPO    репозиторий вида логин/имя
 #   переменная GITVERSE_BRANCH  (необязательно) ветка на GitVerse, по умолчанию master
 on:
   push:
@@ -26,9 +26,9 @@ jobs:
 
       - name: Push to GitVerse
         env:
-          GITVERSE_TOKEN: ${{ secrets.c2473b2910a8d9579ab64a03af40c6d18ab76064 }}
-          GITVERSE_USER: ${{ vars.alena_nikitinskaya }}
-          GITVERSE_REPO: ${{ vars.alena_nikitinskaya/template }}
+          GITVERSE_TOKEN: ${{ secrets.GITVERSE_TOKEN }}
+          GITVERSE_USER: ${{ vars.GITVERSE_USER }}
+          GITVERSE_REPO: ${{ vars.GITVERSE_REPO }}
           GITVERSE_BRANCH: ${{ vars.GITVERSE_BRANCH }}
         run: |
           set -euo pipefail
