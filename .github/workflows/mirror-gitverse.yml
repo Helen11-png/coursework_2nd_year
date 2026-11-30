@@ -1,0 +1,38 @@
+name: Mirror to GitVerse
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-gitverse
+  cancel-in-progress: true
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (вся история)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push to GitVerse
+        env:
+          GITVERSE_TOKEN: ${{ secrets.c2473b2910a8d9579ab64a03af40c6d18ab76064 }}
+          GITVERSE_USER: ${{ vars.alena_nikitinskaya }}
+          GITVERSE_REPO: ${{ vars.alena_nikitinskaya/template }}
+          GITVERSE_BRANCH: ${{ vars.GITVERSE_BRANCH }}
+        run: |
+          set -euo pipefail
+          if [ -z "${c2473b2910a8d9579ab64a03af40c6d18ab76064}" ] || [ -z "${alena_nikitinskaya}" ] || [ -z "${alena_nikitinskaya/template}" ]; then
+            echo "Не заданы GITVERSE_TOKEN / GITVERSE_USER / GITVERSE_REPO, зеркало пропущено"
+            exit 1
+          fi
+          BRANCH="${GITVERSE_BRANCH:-master}"
+          git push --force \
+            "https://${alena_nikitinskaya}:${c2473b2910a8d9579ab64a03af40c6d18ab76064}@gitverse.ru/${alena_nikitinskaya/template}.git" \
+            "HEAD:refs/heads/${BRANCH}"
+          echo "Готово: main -> ${alena_nikitinskaya/template}:${BRANCH}"
+
