@@ -1,0 +1,19 @@
+meta {
+  name: Logout
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/auth/logout
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  Выход. Ответ 204 без тела. После этого Me и запросы шаблонов отвечают 401 UNAUTHORIZED.
+}

@@ -1,0 +1,20 @@
+meta {
+  name: Restore
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/templates/{{templateId}}/restore
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.archived: eq false
+}
+
+docs {
+  Возврат шаблона из архива. Если шаблон не архивный, ответ тоже 200.
+}

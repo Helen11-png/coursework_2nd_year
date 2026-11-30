@@ -56,6 +56,13 @@ public class TemplateService {
         return TemplateDetails.from(templates.saveAndFlush(template));
     }
 
+    @Transactional
+    public TemplateDetails restore(Long id) {
+        Template template = find(id);
+        template.setArchived(false);
+        return TemplateDetails.from(templates.saveAndFlush(template));
+    }
+
     private Template find(Long id) {
         return templates.findById(id).orElseThrow(() -> ApiException.notFound("Шаблон"));
     }

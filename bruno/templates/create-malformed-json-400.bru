@@ -1,0 +1,28 @@
+meta {
+  name: Create malformed JSON (400)
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/templates
+  body: text
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:text {
+  {"name": 
+}
+
+assert {
+  res.status: eq 400
+  res.body.code: eq MALFORMED_REQUEST
+}
+
+docs {
+  Пример ошибки: тело запроса не разобрать (битый JSON). 400 MALFORMED_REQUEST.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: List with archived
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/templates?includeArchived=true
+  body: none
+  auth: none
+}
+
+params:query {
+  includeArchived: true
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Список вместе с архивными шаблонами (параметр includeArchived=true).
+}

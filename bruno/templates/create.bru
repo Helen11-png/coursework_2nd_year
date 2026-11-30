@@ -1,0 +1,35 @@
+meta {
+  name: Create
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/templates
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Welcome email",
+    "htmlBody": "<h1>Hello!</h1><p>Welcome to MailForge.</p>"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.name: eq Welcome email
+  res.body.archived: eq false
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("templateId", res.body.id);
+  }
+}
+
+docs {
+  Создание шаблона. Владельцем становится вошедший пользователь.
+  Успех: 201, в ответе id. Скрипт запоминает его в переменной templateId для следующих запросов.
+}

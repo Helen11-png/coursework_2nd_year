@@ -1,0 +1,20 @@
+meta {
+  name: Get
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/templates/{{templateId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.name: eq Welcome email
+}
+
+docs {
+  Один шаблон с htmlBody. Использует templateId из запроса Create.
+}
