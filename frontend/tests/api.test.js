@@ -7,6 +7,7 @@ import {
   createTemplate,
   updateTemplate,
   archiveTemplate,
+  restoreTemplate,
 } from "../src/api/templatesApi.js";
 
 // Тестовые данные шаблона
@@ -118,6 +119,26 @@ test("POST: архивирование шаблона", async (t) => {
   assert.equal(url, "/api/templates/1/archive");
   assert.equal(options.method, "POST");
   assert.equal(result.archived, true);
+});
+
+// Проверка восстановления шаблона из архива
+test("POST: восстановление шаблона", async (t) => {
+  const restored = {
+    ...template,
+    archived: false,
+  };
+
+  const fetchMock = t.mock.method(globalThis, "fetch", async () =>
+    Response.json(restored),
+  );
+
+  const result = await restoreTemplate(1);
+
+  const [url, options] = fetchMock.mock.calls[0].arguments;
+
+  assert.equal(url, "/api/templates/1/restore");
+  assert.equal(options.method, "POST");
+  assert.equal(result.archived, false);
 });
 
 // 7. Ошибка валидации полей

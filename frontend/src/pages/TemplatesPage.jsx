@@ -6,6 +6,7 @@ import {
   getTemplate,
   updateTemplate,
   archiveTemplate,
+  restoreTemplate,
 } from "../api/templatesApi.js";
 
 import "../styles/templates.css";
@@ -36,6 +37,10 @@ function TemplatesPage() {
   // Архивирование
   const [archiving, setArchiving] = useState(false);
   const [archiveError, setArchiveError] = useState("");
+
+  // Восстановление из архива
+  const [restoring, setRestoring] = useState(false);
+  const [restoreError, setRestoreError] = useState("");
 
   // Получение списка шаблонов
   useEffect(() => {
@@ -130,25 +135,31 @@ function TemplatesPage() {
       setServerFieldErrors({});
       setShowForm(false);
     } catch (err) {
+      // Ошибка 409: конфликт состояния шаблона
       if (err.status === 409) {
         setSaveError(
           "Не удалось сохранить шаблон. Возможно, он уже архивирован или его состояние изменилось. Обновите список шаблонов.",
         );
-      } else if (
-        err.code === "VALIDATION_ERROR" &&
-        err.fields &&
-        typeof err.fields === "object" &&
-        !Array.isArray(err.fields)
-      ) {
-        setServerFieldErrors(err.fields);
+      } else if (err.code === "VALIDATION_ERROR") {
+        // Преобразуем ошибки сервера в объект по названиям полей
+        const fieldErrors = Array.isArray(err.fields)
+          ? Object.fromEntries(
+              err.fields.map(({ field, message }) => [field, message]),
+            )
+          : err.fields && typeof err.fields === "object"
+            ? err.fields
+            : {};
+
+        setServerFieldErrors(fieldErrors);
 
         const hasFieldErrors =
-          Boolean(err.fields.name) || Boolean(err.fields.htmlBody);
+          Boolean(fieldErrors.name) || Boolean(fieldErrors.htmlBody);
 
         setSaveError(
           hasFieldErrors ? "" : err.message || "Проверьте данные шаблона.",
         );
       } else {
+        // Другие ошибки сохранения
         setSaveError(err.message || "Не удалось сохранить шаблон.");
       }
     } finally {
@@ -159,6 +170,7 @@ function TemplatesPage() {
   // Получение одного шаблона
   async function handleOpenTemplate(id) {
     setArchiveError("");
+    setRestoreError("");
     setOpening(true);
     setOpenError("");
     setOpenedTemplate(null);
@@ -175,7 +187,7 @@ function TemplatesPage() {
 
   // Архивирование выбранного шаблона
   async function handleArchiveTemplate() {
-    if (!openedTemplate || archiving || openedTemplate.archived) {
+    if (!openedTemplate || archiving || restoring || openedTemplate.archived) {
       return;
     }
 
@@ -203,12 +215,42 @@ function TemplatesPage() {
     }
   }
 
+  // Восстановление архивного шаблона
+  async function handleRestoreTemplate() {
+    // Проверяем, что шаблон существует и находится в архиве
+    if (!openedTemplate || !openedTemplate.archived || restoring || archiving) {
+      return;
+    }
+
+    setRestoring(true);
+    setRestoreError("");
+
+    try {
+      // Отправляем запрос восстановления на сервер
+      await restoreTemplate(openedTemplate.id);
+
+      // Получаем обновлённый список шаблонов
+      const updatedTemplates = await getTemplates(includeArchived);
+
+      // Обновляем таблицу
+      setTemplates(updatedTemplates);
+      setOpenedTemplate(null);
+      setError("");
+    } catch (err) {
+      // Показываем ошибку восстановления
+      setRestoreError(err.message || "Не удалось восстановить шаблон.");
+    } finally {
+      // Завершаем состояние загрузки
+      setRestoring(false);
+    }
+  }
+
   return (
     <div className="page-heading">
       <div className="templates-page-content">
         <h1>Шаблоны</h1>
 
-        {/* Кнопка создания */}
+        {/* Кнопка создания шаблона */}
         <button
           type="button"
           className="templates-create-button"
@@ -257,7 +299,7 @@ function TemplatesPage() {
               onChange={(event) => {
                 setTemplateName(event.target.value);
 
-                // Очищаем старую ошибку этого поля
+                // Очищаем старую ошибку названия
                 setServerFieldErrors((previous) => ({
                   ...previous,
                   name: "",
@@ -356,6 +398,7 @@ function TemplatesPage() {
                       <td>{template.name}</td>
                       <td>{template.id}</td>
 
+                      {/* Статус шаблона */}
                       <td>
                         <span
                           className={
@@ -372,7 +415,7 @@ function TemplatesPage() {
                         <button
                           type="button"
                           onClick={() => handleOpenTemplate(template.id)}
-                          disabled={opening}
+                          disabled={opening || archiving || restoring}
                         >
                           Открыть
                         </button>
@@ -400,12 +443,14 @@ function TemplatesPage() {
                   <pre>{openedTemplate.htmlBody}</pre>
 
                   <div className="template-detail-actions">
+                    {/* Кнопки активного шаблона */}
                     {!openedTemplate.archived && (
                       <>
                         <button
                           type="button"
                           className="template-edit-button"
                           onClick={handleEditTemplate}
+                          disabled={archiving || restoring}
                         >
                           Редактировать
                         </button>
@@ -414,25 +459,47 @@ function TemplatesPage() {
                           type="button"
                           className="template-archive-button"
                           onClick={handleArchiveTemplate}
-                          disabled={archiving}
+                          disabled={archiving || restoring}
                         >
                           {archiving ? "Архивируем..." : "В архив"}
                         </button>
                       </>
                     )}
 
+                    {/* Кнопка архивного шаблона */}
+                    {openedTemplate.archived && (
+                      <button
+                        type="button"
+                        className="template-restore-button"
+                        onClick={handleRestoreTemplate}
+                        disabled={restoring}
+                      >
+                        {restoring ? "Восстанавливаем..." : "Восстановить"}
+                      </button>
+                    )}
+
+                    {/* Закрытие карточки */}
                     <button
                       type="button"
                       className="template-close-button"
                       onClick={() => setOpenedTemplate(null)}
+                      disabled={archiving || restoring}
                     >
                       Закрыть
                     </button>
                   </div>
 
+                  {/* Ошибка архивирования */}
                   {archiveError && (
                     <p className="template-form-error" role="alert">
                       {archiveError}
+                    </p>
+                  )}
+
+                  {/* Ошибка восстановления */}
+                  {restoreError && (
+                    <p className="template-form-error" role="alert">
+                      {restoreError}
                     </p>
                   )}
                 </section>
