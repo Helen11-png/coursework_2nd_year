@@ -1,20 +1,44 @@
-import { useNavigate, useSearchParams } from "react-router";
+import { useState } from "react";
+import { useNavigate } from "react-router";
+import { login } from "../api/authApi.js";
 import "../styles/login.css";
-import { useState } from "react"; // Показывать и скрывать пароль (запоминает состояние)
 
 function LoginPage() {
   const navigate = useNavigate();
 
-  // Параметры адреса страницы, чтоб показывать вариант с ошибкой или обычную форму
-  const [searchParams] = useSearchParams();
-  const showDemoError =
-    import.meta.env.DEV && searchParams.get("demo") === "error";
+  // Данные формы
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
+  // Показывать или скрывать пароль
   const [showPassword, setShowPassword] = useState(false);
 
-  function handleSubmit(event) {
+  // Ошибка входа и загрузка
+  const [loginError, setLoginError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  async function handleSubmit(event) {
     event.preventDefault();
-    navigate("/");
+
+    setLoginError("");
+    setSubmitting(true);
+
+    try {
+      // Проверяем логин и пароль через бэкенд
+      await login(email.trim(), password);
+
+      // Переходим на главную после успешного входа
+      navigate("/", { replace: true });
+    } catch (err) {
+      // Показываем ошибку, если вход не удался
+      setLoginError(
+        err.code === "INVALID_CREDENTIALS"
+          ? "Неверный логин или пароль."
+          : err.message || "Не удалось войти.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -27,8 +51,14 @@ function LoginPage() {
         <input
           id="login"
           type="text"
-          className={showDemoError ? "login-input-error" : ""}
-          aria-invalid={showDemoError}
+          value={email}
+          onChange={(event) => {
+            setEmail(event.target.value);
+            setLoginError("");
+          }}
+          className={loginError ? "login-input-error" : ""}
+          aria-invalid={Boolean(loginError)}
+          autoComplete="username"
           required
         />
 
@@ -38,9 +68,14 @@ function LoginPage() {
           <input
             id="password"
             type={showPassword ? "text" : "password"}
+            value={password}
+            onChange={(event) => {
+              setPassword(event.target.value);
+              setLoginError("");
+            }}
             autoComplete="current-password"
-            className={showDemoError ? "login-input-error" : ""}
-            aria-invalid={showDemoError}
+            className={loginError ? "login-input-error" : ""}
+            aria-invalid={Boolean(loginError)}
             required
           />
 
@@ -55,25 +90,20 @@ function LoginPage() {
           </button>
         </div>
 
-        {showDemoError && (
+        {loginError && (
           <div className="login-error" role="alert">
-            Неверный логин или пароль.
-            <span>Пример отображения ошибки</span>
+            {loginError}
           </div>
         )}
 
-        <button type="submit" className="login-submit">
-          Войти
+        <button type="submit" className="login-submit" disabled={submitting}>
+          {submitting ? "Входим..." : "Войти"}
         </button>
 
         <p className="login-help">
           Нет доступа или забыли пароль?
           <br />
           Обратитесь к администратору.
-        </p>
-
-        <p className="login-demo">
-          Демонстрационный вход — пароль пока не проверяется
         </p>
       </form>
     </div>
