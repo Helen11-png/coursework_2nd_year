@@ -1,0 +1,19 @@
+email;full_name;consent;consent_date;segments
+;Пётр Ёлкин;true;2026-03-10;Новые
+ivan.sokolovexample.com;Иван Соколов;true;2026-04-01;
+olga petrova@example.com;Ольга Петрова;true;2026-04-02;
+ pavel.orlov@example.com ;Павел Орлов;true;2026-04-03;Москва
+nina@@example.com;Нина Зайцева;true;2026-04-04;
+kirill.belov@;Кирилл Белов;true;2026-04-05;
+duplicate.same@example.com;Роман Гусев;true;2026-05-01;VIP
+duplicate.same@example.com;Роман Гусев (повтор);true;2026-05-02;Новые
+Case.Test@Example.com;Вера Комарова;true;2026-05-03;
+case.test@example.com;Вера Комарова;true;2026-05-04;
+Aleksandr.Ivanov@EXAMPLE.com;Александр Иванов;true;2026-05-05;
+no.consent@example.com;Григорий Никитин;false;;Москва
+consent.false.date@example.com;Лидия Медведева;false;2026-02-14;
+long.name@example.com;Константинопольская Христорождественская Александра-Мария Елизавета Владимировна фон Штрассенбург-Преображенская Константинопольская Христорождественская Александра-Мария Елизавета Владимировна фон Штрассенбург-Преображенская Константинопольская Хрис;true;2026-06-01;
+name200@example.com;Константинопольская Христорождественская Александра-Мария Елизавета Владимировна фон Штрассенбург-Преображенская Константинопольская Христорождественская Александра-Мария Елизавета Владимировна фон Шт;true;2026-06-02;
+quotes.semicolon@example.com;"Анна ""Аня"" Кузнецова; отдел продаж";true;2026-06-03;VIP
+many.segments@example.com;Степан Широков;true;2026-06-04;VIP|Москва|Новые|Постоянные
+yo.cyrillic@example.com;Фёкла Ёжикова-Щукина;true;2026-06-05;Санкт-Петербург
