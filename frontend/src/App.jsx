@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router";
 
 import LoginPage from "./pages/LoginPage.jsx";
-import AppLayout from "./components/AppLayout.jsx";
+import ProtectedLayout from "./components/ProtectedLayout.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import TemplatesPage from "./pages/TemplatesPage.jsx";
 import CampaignsPage from "./pages/CampaignsPage.jsx";
@@ -14,8 +14,8 @@ function App() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
-      // Все вложенные маршруты будут использовать общий AppLayout
-      <Route element={<AppLayout />}>
+      {/* Все вложенные маршруты будут использовать общий AppLayout */}
+      <Route element={<ProtectedLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/templates" element={<TemplatesPage />} />
         <Route path="/campaigns" element={<CampaignsPage />} />

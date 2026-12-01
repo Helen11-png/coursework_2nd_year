@@ -9,6 +9,7 @@ import {
   archiveTemplate,
   restoreTemplate,
 } from "../src/api/templatesApi.js";
+import { login, getCurrentUser, logout } from "../src/api/authApi.js";
 
 // Тестовые данные шаблона
 const template = {
@@ -287,4 +288,65 @@ test("Неожиданный ответ: отсутствует code", async (t)
     status: 400,
     message: "Что-то пошло не так, попробуйте позже",
   });
+});
+
+test("POST: вход пользователя", async (t) => {
+  const user = {
+    id: 1,
+    email: "admin",
+    fullName: "Администратор",
+    role: "ADMIN",
+  };
+
+  const fetchMock = t.mock.method(globalThis, "fetch", async () =>
+    Response.json(user),
+  );
+
+  const result = await login("admin", "test-password");
+
+  const [url, options] = fetchMock.mock.calls[0].arguments;
+
+  assert.equal(url, "/api/auth/login");
+  assert.equal(options.method, "POST");
+  assert.deepEqual(JSON.parse(options.body), {
+    email: "admin",
+    password: "test-password",
+  });
+  assert.equal(result.role, "ADMIN");
+});
+
+test("GET: получение текущего пользователя", async (t) => {
+  const user = {
+    id: 1,
+    email: "admin",
+    fullName: "Администратор",
+    role: "ADMIN",
+  };
+
+  const fetchMock = t.mock.method(globalThis, "fetch", async () =>
+    Response.json(user),
+  );
+
+  const result = await getCurrentUser();
+
+  const [url] = fetchMock.mock.calls[0].arguments;
+
+  assert.equal(url, "/api/auth/me");
+  assert.equal(result.fullName, "Администратор");
+});
+
+test("POST: выход пользователя", async (t) => {
+  const fetchMock = t.mock.method(
+    globalThis,
+    "fetch",
+    async () => new Response(null, { status: 204 }),
+  );
+
+  const result = await logout();
+
+  const [url, options] = fetchMock.mock.calls[0].arguments;
+
+  assert.equal(url, "/api/auth/logout");
+  assert.equal(options.method, "POST");
+  assert.equal(result, null);
 });
