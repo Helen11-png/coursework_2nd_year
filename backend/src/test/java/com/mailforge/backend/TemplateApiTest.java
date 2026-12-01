@@ -204,6 +204,13 @@ class TemplateApiTest {
         mockMvc.perform(get("/api/templates").with(asAdmin()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1));
+
+        mockMvc.perform(put("/api/templates/{id}", saved.getId()).with(asAdmin())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name": "Edited", "htmlBody": "<p>edited</p>"}
+                                """))
+                .andExpect(status().isOk());
     }
 
     @Test
@@ -211,5 +218,14 @@ class TemplateApiTest {
         mockMvc.perform(post("/api/templates/{id}/restore", 999999).with(asAdmin()))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("NOT_FOUND"));
+    }
+
+    @Test
+    void restoreActiveTemplateKeepsItActive() throws Exception {
+        Template saved = save("Welcome", "<h1>Hello</h1>");
+
+        mockMvc.perform(post("/api/templates/{id}/restore", saved.getId()).with(asAdmin()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.archived").value(false));
     }
 }

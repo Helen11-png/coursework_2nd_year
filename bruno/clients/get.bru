@@ -1,0 +1,19 @@
+meta {
+  name: Get
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/clients/{{clientId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Один клиент. Использует clientId из запроса Create.
+}

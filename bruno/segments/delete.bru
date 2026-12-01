@@ -1,0 +1,19 @@
+meta {
+  name: Delete
+  type: http
+  seq: 10
+}
+
+delete {
+  url: {{baseUrl}}/api/segments/{{segmentId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  Удаление сегмента вместе со связями с клиентами (сами клиенты остаются). Ответ 204. Если сегмент используется в кампании, будет 409 SEGMENT_IN_USE: в Bruno это пока не показать, потому что API кампаний ещё нет.
+}

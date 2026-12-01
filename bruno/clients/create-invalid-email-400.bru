@@ -1,0 +1,27 @@
+meta {
+  name: Create invalid email (400)
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/clients
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "a@b",
+    "consentFlag": true
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.code: eq VALIDATION_ERROR
+}
+
+docs {
+  Пример ошибки: у email нет точки в домене (a@b). 400 VALIDATION_ERROR, подробности в fields.
+}

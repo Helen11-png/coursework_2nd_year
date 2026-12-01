@@ -1,0 +1,20 @@
+meta {
+  name: Restore
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/clients/{{clientId}}/restore
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.archived: eq false
+}
+
+docs {
+  Возврат клиента из архива. Повторный вызов тоже даёт 200.
+}

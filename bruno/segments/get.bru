@@ -1,0 +1,20 @@
+meta {
+  name: Get
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/segments/{{segmentId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.name: eq Bruno VIP
+}
+
+docs {
+  Один сегмент. Использует segmentId из запроса Create.
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Create validation error (400)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/segments
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": ""
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.code: eq VALIDATION_ERROR
+}
+
+docs {
+  Пример ошибки: пустое название. 400 VALIDATION_ERROR, подробности в fields.
+}

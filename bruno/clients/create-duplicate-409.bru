@@ -1,0 +1,31 @@
+meta {
+  name: Create duplicate (409)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/clients
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{clientEmailUpper}}",
+    "consentFlag": false
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.code: eq EMAIL_TAKEN
+}
+
+script:pre-request {
+  bru.setVar("clientEmailUpper", String(bru.getVar("clientEmail")).toUpperCase());
+}
+
+docs {
+  Пример ошибки: тот же email в другом регистре. 409 EMAIL_TAKEN. Для архивного клиента сообщение подсказывает восстановить его.
+}
