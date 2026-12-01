@@ -1,0 +1,28 @@
+meta {
+  name: Update archived (409)
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{baseUrl}}/api/clients/{{clientId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{clientEmail}}",
+    "fullName": "Should not change",
+    "consentFlag": false
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.code: eq CLIENT_ARCHIVED
+}
+
+docs {
+  Пример ошибки: изменение архивного клиента. Выполнять после Archive. 409 CLIENT_ARCHIVED.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: List search
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/clients?q=bruno
+  body: none
+  auth: none
+}
+
+params:query {
+  q: bruno
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Поиск q по части email или имени, без учёта регистра. includeArchived=true покажет и архивных.
+}

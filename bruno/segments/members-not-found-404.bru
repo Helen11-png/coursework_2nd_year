@@ -1,0 +1,20 @@
+meta {
+  name: Members not found (404)
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/segments/999999/clients
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+  res.body.code: eq NOT_FOUND
+}
+
+docs {
+  Пример ошибки: сегмента с таким id нет. 404 NOT_FOUND.
+}

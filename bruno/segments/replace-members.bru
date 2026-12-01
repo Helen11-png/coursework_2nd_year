@@ -1,0 +1,25 @@
+meta {
+  name: Replace members
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/api/segments/{{segmentId}}/clients
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "clientIds": [{{clientId}}]
+  }
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  Замена состава сегмента целиком. Ответ 204 без тела. Использует clientId, который запоминает запрос clients / Create, поэтому сначала выполните папку clients. Пустой список clientIds очищает сегмент.
+}

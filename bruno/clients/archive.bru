@@ -1,0 +1,20 @@
+meta {
+  name: Archive
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/clients/{{clientId}}/archive
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.archived: eq true
+}
+
+docs {
+  Архивация (клиент не удаляется). Повторный вызов тоже даёт 200.
+}

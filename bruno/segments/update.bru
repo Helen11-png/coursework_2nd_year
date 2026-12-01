@@ -1,0 +1,27 @@
+meta {
+  name: Update
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/segments/{{segmentId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Bruno VIP 2",
+    "description": "Изменён из Bruno"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.name: eq Bruno VIP 2
+}
+
+docs {
+  Изменение названия и описания. Если описание не прислать, оно очищается.
+}

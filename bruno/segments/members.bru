@@ -1,0 +1,25 @@
+meta {
+  name: Members
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/segments/{{segmentId}}/clients?page=0&size=20
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 0
+  size: 20
+}
+
+assert {
+  res.status: eq 200
+  res.body.totalElements: eq 1
+}
+
+docs {
+  Состав сегмента страницами, по id клиента. Формат как у списка клиентов.
+}

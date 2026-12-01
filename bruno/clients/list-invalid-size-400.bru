@@ -1,0 +1,24 @@
+meta {
+  name: List invalid size (400)
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/clients?size=101
+  body: none
+  auth: none
+}
+
+params:query {
+  size: 101
+}
+
+assert {
+  res.status: eq 400
+  res.body.code: eq INVALID_PARAMETER
+}
+
+docs {
+  Пример ошибки: size вне диапазона 1-100 (то же для page меньше 0). 400 INVALID_PARAMETER.
+}

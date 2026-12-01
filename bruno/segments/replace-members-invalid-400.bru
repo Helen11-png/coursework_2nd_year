@@ -1,0 +1,26 @@
+meta {
+  name: Replace members invalid (400)
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{baseUrl}}/api/segments/{{segmentId}}/clients
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "clientIds": [999999]
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.code: eq INVALID_CLIENT_IDS
+}
+
+docs {
+  Пример ошибки: клиента с таким id нет (так же отклоняются клиенты в архиве). 400 INVALID_CLIENT_IDS, неверные id перечислены в message.
+}

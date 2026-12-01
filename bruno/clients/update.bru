@@ -1,0 +1,28 @@
+meta {
+  name: Update
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/api/clients/{{clientId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{clientEmail}}",
+    "fullName": "Bruno Client Updated",
+    "consentFlag": false
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.consentFlag: eq false
+}
+
+docs {
+  Изменение клиента. consentFlag = false очищает consentAt. Если согласие уже было включено и остаётся включённым, consentAt не меняется.
+}

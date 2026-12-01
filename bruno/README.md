@@ -9,9 +9,20 @@
 2. Запустить базу и бэкенд (см. README в корне). Администратор создаётся при старте, если задан `ADMIN_PASSWORD`.
 3. В правом верхнем углу выбрать окружение **local**. Открыть **Configure** и в переменной `adminPassword` указать пароль администратора (значение `ADMIN_PASSWORD`). Эта переменная секретная, в git она не попадает.
 4. Выполнить запрос `auth / Login`: ответ `200` и в Cookies появится `JSESSIONID`. Дальше Bruno сам отправляет cookie с каждым запросом.
-5. Выполнять запросы папки `templates` сверху вниз (выбор запроса и кнопка со стрелкой, либо правый клик по папке и **Run** для запуска всех сразу).
+5. Выполнять запросы нужной папки сверху вниз (выбор запроса и кнопка со стрелкой, либо правый клик по папке и **Run** для запуска всех сразу).
 
 Если после входа запросы отвечают `401`, проверьте, что `Login` прошёл успешно, и что адрес в `baseUrl` совпадает с адресом бэкенда.
+
+## Порядок и зависимости
+
+Запросы передают друг другу данные через переменные (`templateId`, `clientId`, `segmentId`), поэтому порядок важен:
+
+1. `auth / Login` (один раз).
+2. `templates`: сначала `Create`, потом остальные.
+3. `clients`: сначала `Create`, потом остальные. Папка завершается активным клиентом, он нужен для сегментов.
+4. `segments`: выполнять **после** `clients` (запрос `Replace members` использует `clientId`). Внутри папки сначала `Create`, `Delete` ближе к концу.
+
+Каждый запуск создаёт новых клиентов (email уникальный, с меткой времени) и новые шаблоны/сегменты, прежние не мешают.
 
 ## Что внутри
 
@@ -20,7 +31,7 @@
 | auth | Login | 200, роль ADMIN |
 | auth | Me | 200 (после выхода 401) |
 | auth | Logout | 204 |
-| templates | Create | 201, id шаблона запоминается в переменной `templateId` |
+| templates | Create | 201, id шаблона запоминается в `templateId` |
 | templates | List | 200, шаблоны без `htmlBody`, архивные скрыты |
 | templates | List with archived | 200, включая архивные |
 | templates | Get | 200, с `htmlBody` |
@@ -32,9 +43,32 @@
 | templates | Create malformed JSON (400) | 400 `MALFORMED_REQUEST` |
 | templates | Get not found (404) | 404 `NOT_FOUND` |
 | templates | Get invalid id (400) | 400 `INVALID_PARAMETER` |
+| clients | Create | 201, email нормализован, id и email запоминаются |
+| clients | List | 200, страница (`items`, `page`, `size`, `totalElements`, `totalPages`) |
+| clients | List search | 200, поиск `q` по email и имени |
+| clients | Get | 200 |
+| clients | Update | 200 |
+| clients | Archive | 200, `archived: true` |
+| clients | Update archived (409) | 409 `CLIENT_ARCHIVED` |
+| clients | Restore | 200, `archived: false` |
+| clients | Create duplicate (409) | 409 `EMAIL_TAKEN` (email в другом регистре) |
+| clients | Create invalid email (400) | 400 `VALIDATION_ERROR` |
+| clients | List invalid size (400) | 400 `INVALID_PARAMETER` |
+| clients | Get not found (404) | 404 `NOT_FOUND` |
+| segments | Create | 201, id запоминается в `segmentId` |
+| segments | List | 200, массив без пагинации |
+| segments | Get | 200 |
+| segments | Update | 200 |
+| segments | Replace members | 204, состав заменён целиком |
+| segments | Members | 200, страница клиентов сегмента |
+| segments | Replace members invalid (400) | 400 `INVALID_CLIENT_IDS` |
+| segments | Create validation error (400) | 400 `VALIDATION_ERROR` |
+| segments | Members not found (404) | 404 `NOT_FOUND` |
+| segments | Delete | 204, связи с клиентами удалены, клиенты остались |
+| segments | Get deleted (404) | 404 `NOT_FOUND` |
 
 В каждом запросе есть проверки (вкладка **Assert**): после отправки Bruno показывает, прошли они или нет.
-Формат ошибок описан в `docs/api-errors.md`, вход в систему в `docs/auth.md`.
+Формат ошибок и пагинации описан в `docs/api-errors.md`, вход в систему в `docs/auth.md`.
 
-Порядок важен только для запросов с `{{templateId}}`: сначала `Create`, потом остальные.
-Чтобы увидеть ответ `401 UNAUTHORIZED`, выполните `Logout`, а затем любой запрос шаблонов или `Me`.
+Не показано в Bruno: `409 SEGMENT_IN_USE` (сегмент используется в кампании), потому что API кампаний ещё нет.
+Чтобы увидеть `401 UNAUTHORIZED`, выполните `Logout`, а затем любой запрос.
