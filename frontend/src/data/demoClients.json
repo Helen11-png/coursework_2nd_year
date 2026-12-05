@@ -1,0 +1,607 @@
+[
+  {
+    "email": "aleksandr.ivanov@example.com",
+    "full_name": "Александр Иванов",
+    "consent": true,
+    "consent_date": "2026-01-01",
+    "segments": []
+  },
+  {
+    "email": "anna.volkova@example.org",
+    "full_name": "Анна Волкова",
+    "consent": true,
+    "consent_date": "2026-02-04",
+    "segments": [
+      "Москва"
+    ]
+  },
+  {
+    "email": "dmitriy.popov@example.net",
+    "full_name": "Дмитрий Попов",
+    "consent": true,
+    "consent_date": "2026-03-07",
+    "segments": [
+      "Санкт-Петербург",
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "mariya.fedorova@example.com",
+    "full_name": "Мария Фёдорова",
+    "consent": true,
+    "consent_date": "2026-04-10",
+    "segments": [
+      "VIP",
+      "Москва",
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "maksim.morozov@example.org",
+    "full_name": "Максим Морозов",
+    "consent": true,
+    "consent_date": "2026-05-13",
+    "segments": [
+      "VIP"
+    ]
+  },
+  {
+    "email": "elena.kuznetsova@example.net",
+    "full_name": "Елена Кузнецова",
+    "consent": true,
+    "consent_date": "2026-06-16",
+    "segments": [
+      "Москва"
+    ]
+  },
+  {
+    "email": "sergey.novikov@example.com",
+    "full_name": "Сергей Новиков",
+    "consent": true,
+    "consent_date": "2026-07-19",
+    "segments": []
+  },
+  {
+    "email": "olga.sokolova@example.org",
+    "full_name": "Ольга Соколова",
+    "consent": true,
+    "consent_date": "2026-08-22",
+    "segments": [
+      "Санкт-Петербург"
+    ]
+  },
+  {
+    "email": "andrey.smirnov@example.net",
+    "full_name": "Андрей Смирнов",
+    "consent": true,
+    "consent_date": "2026-09-25",
+    "segments": [
+      "Новые",
+      "VIP"
+    ]
+  },
+  {
+    "email": "natalya.lebedeva@example.com",
+    "full_name": "Наталья Лебедева",
+    "consent": true,
+    "consent_date": "2026-10-28",
+    "segments": [
+      "VIP",
+      "Москва",
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "aleksey.vasilev@example.org",
+    "full_name": "Алексей Васильев",
+    "consent": true,
+    "consent_date": "2026-01-03",
+    "segments": [
+      "Москва"
+    ]
+  },
+  {
+    "email": "tatyana.smirnova@example.net",
+    "full_name": "Татьяна Смирнова",
+    "consent": true,
+    "consent_date": "2026-02-06",
+    "segments": [
+      "Санкт-Петербург"
+    ]
+  },
+  {
+    "email": "ivan.lebedev@example.com",
+    "full_name": "Иван Лебедев",
+    "consent": true,
+    "consent_date": "2026-03-09",
+    "segments": []
+  },
+  {
+    "email": "kseniya.vasileva@example.org",
+    "full_name": "Ксения Васильева",
+    "consent": true,
+    "consent_date": "2026-04-12",
+    "segments": [
+      "Новые"
+    ]
+  },
+  {
+    "email": "mikhail.ivanov@example.net",
+    "full_name": "Михаил Иванов",
+    "consent": true,
+    "consent_date": "2026-05-15",
+    "segments": [
+      "Постоянные",
+      "Москва"
+    ]
+  },
+  {
+    "email": "darya.volkova@example.com",
+    "full_name": "Дарья Волкова",
+    "consent": true,
+    "consent_date": "2026-06-18",
+    "segments": [
+      "VIP",
+      "Москва",
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "nikita.popov@example.org",
+    "full_name": "Никита Попов",
+    "consent": true,
+    "consent_date": "2026-07-21",
+    "segments": [
+      "Санкт-Петербург"
+    ]
+  },
+  {
+    "email": "yuliya.fedorova@example.net",
+    "full_name": "Юлия Фёдорова",
+    "consent": true,
+    "consent_date": "2026-08-24",
+    "segments": [
+      "Новые"
+    ]
+  },
+  {
+    "email": "egor.morozov@example.com",
+    "full_name": "Егор Морозов",
+    "consent": true,
+    "consent_date": "2026-09-27",
+    "segments": []
+  },
+  {
+    "email": "irina.kuznetsova@example.org",
+    "full_name": "Ирина Кузнецова",
+    "consent": true,
+    "consent_date": "2026-10-02",
+    "segments": [
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "artem.novikov@example.net",
+    "full_name": "Артём Новиков",
+    "consent": true,
+    "consent_date": "2026-01-05",
+    "segments": [
+      "VIP",
+      "Санкт-Петербург"
+    ]
+  },
+  {
+    "email": "alena.sokolova@example.com",
+    "full_name": "Алёна Соколова",
+    "consent": true,
+    "consent_date": "2026-02-08",
+    "segments": [
+      "VIP",
+      "Москва",
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "aleksandr.kuznetsov@example.org",
+    "full_name": "Александр Кузнецов",
+    "consent": true,
+    "consent_date": "2026-03-11",
+    "segments": [
+      "Новые"
+    ]
+  },
+  {
+    "email": "anna.novikova@example.net",
+    "full_name": "Анна Новикова",
+    "consent": true,
+    "consent_date": "2026-04-14",
+    "segments": [
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "dmitriy.sokolov@example.com",
+    "full_name": "Дмитрий Соколов",
+    "consent": true,
+    "consent_date": "2026-05-17",
+    "segments": []
+  },
+  {
+    "email": "mariya.smirnova@example.org",
+    "full_name": "Мария Смирнова",
+    "consent": true,
+    "consent_date": "2026-06-20",
+    "segments": [
+      "VIP"
+    ]
+  },
+  {
+    "email": "maksim.lebedev@example.net",
+    "full_name": "Максим Лебедев",
+    "consent": true,
+    "consent_date": "2026-07-23",
+    "segments": [
+      "Москва",
+      "Новые"
+    ]
+  },
+  {
+    "email": "elena.vasileva@example.com",
+    "full_name": "Елена Васильева",
+    "consent": true,
+    "consent_date": "2026-08-26",
+    "segments": [
+      "VIP",
+      "Москва",
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "sergey.ivanov@example.org",
+    "full_name": "Сергей Иванов",
+    "consent": true,
+    "consent_date": "2026-09-01",
+    "segments": [
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "olga.volkova@example.net",
+    "full_name": "Ольга Волкова",
+    "consent": true,
+    "consent_date": "2026-10-04",
+    "segments": [
+      "VIP"
+    ]
+  },
+  {
+    "email": "andrey.popov@example.com",
+    "full_name": "Андрей Попов",
+    "consent": true,
+    "consent_date": "2026-01-07",
+    "segments": []
+  },
+  {
+    "email": "natalya.fedorova@example.org",
+    "full_name": "Наталья Фёдорова",
+    "consent": true,
+    "consent_date": "2026-02-10",
+    "segments": [
+      "Москва"
+    ]
+  },
+  {
+    "email": "aleksey.morozov@example.net",
+    "full_name": "Алексей Морозов",
+    "consent": true,
+    "consent_date": "2026-03-13",
+    "segments": [
+      "Санкт-Петербург",
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "tatyana.popova@example.com",
+    "full_name": "Татьяна Попова",
+    "consent": true,
+    "consent_date": "2026-04-16",
+    "segments": [
+      "VIP",
+      "Москва",
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "ivan.fedorov@example.org",
+    "full_name": "Иван Фёдоров",
+    "consent": true,
+    "consent_date": "2026-05-19",
+    "segments": [
+      "VIP"
+    ]
+  },
+  {
+    "email": "kseniya.morozova@example.net",
+    "full_name": "Ксения Морозова",
+    "consent": true,
+    "consent_date": "2026-06-22",
+    "segments": [
+      "Москва"
+    ]
+  },
+  {
+    "email": "mikhail.kuznetsov@example.com",
+    "full_name": "Михаил Кузнецов",
+    "consent": true,
+    "consent_date": "2026-07-25",
+    "segments": []
+  },
+  {
+    "email": "darya.novikova@example.org",
+    "full_name": "Дарья Новикова",
+    "consent": true,
+    "consent_date": "2026-08-28",
+    "segments": [
+      "Санкт-Петербург"
+    ]
+  },
+  {
+    "email": "nikita.sokolov@example.net",
+    "full_name": "Никита Соколов",
+    "consent": true,
+    "consent_date": "2026-09-03",
+    "segments": [
+      "Новые",
+      "VIP"
+    ]
+  },
+  {
+    "email": "yuliya.smirnova@example.com",
+    "full_name": "Юлия Смирнова",
+    "consent": true,
+    "consent_date": "2026-10-06",
+    "segments": [
+      "VIP",
+      "Москва",
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "egor.lebedev@example.org",
+    "full_name": "Егор Лебедев",
+    "consent": true,
+    "consent_date": "2026-01-09",
+    "segments": [
+      "Москва"
+    ]
+  },
+  {
+    "email": "irina.vasileva@example.net",
+    "full_name": "Ирина Васильева",
+    "consent": true,
+    "consent_date": "2026-02-12",
+    "segments": [
+      "Санкт-Петербург"
+    ]
+  },
+  {
+    "email": "artem.ivanov@example.com",
+    "full_name": "Артём Иванов",
+    "consent": true,
+    "consent_date": "2026-03-15",
+    "segments": []
+  },
+  {
+    "email": "alena.volkova@example.org",
+    "full_name": "Алёна Волкова",
+    "consent": true,
+    "consent_date": "2026-04-18",
+    "segments": [
+      "Новые"
+    ]
+  },
+  {
+    "email": "aleksandr.vasilev@example.net",
+    "full_name": "Александр Васильев",
+    "consent": true,
+    "consent_date": "2026-05-21",
+    "segments": [
+      "Постоянные",
+      "Москва"
+    ]
+  },
+  {
+    "email": "anna.ivanova@example.com",
+    "full_name": "Анна Иванова",
+    "consent": true,
+    "consent_date": "2026-06-24",
+    "segments": [
+      "VIP",
+      "Москва",
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "dmitriy.volkov@example.org",
+    "full_name": "Дмитрий Волков",
+    "consent": true,
+    "consent_date": "2026-07-27",
+    "segments": [
+      "Санкт-Петербург"
+    ]
+  },
+  {
+    "email": "mariya.popova@example.net",
+    "full_name": "Мария Попова",
+    "consent": true,
+    "consent_date": "2026-08-02",
+    "segments": [
+      "Новые"
+    ]
+  },
+  {
+    "email": "maksim.fedorov@example.com",
+    "full_name": "Максим Фёдоров",
+    "consent": true,
+    "consent_date": "2026-09-05",
+    "segments": []
+  },
+  {
+    "email": "elena.morozova@example.org",
+    "full_name": "Елена Морозова",
+    "consent": true,
+    "consent_date": "2026-10-08",
+    "segments": [
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "sergey.kuznetsov@example.net",
+    "full_name": "Сергей Кузнецов",
+    "consent": true,
+    "consent_date": "2026-01-11",
+    "segments": [
+      "VIP",
+      "Санкт-Петербург"
+    ]
+  },
+  {
+    "email": "olga.novikova@example.com",
+    "full_name": "Ольга Новикова",
+    "consent": true,
+    "consent_date": "2026-02-14",
+    "segments": [
+      "VIP",
+      "Москва",
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "andrey.sokolov@example.org",
+    "full_name": "Андрей Соколов",
+    "consent": true,
+    "consent_date": "2026-03-17",
+    "segments": [
+      "Новые"
+    ]
+  },
+  {
+    "email": "natalya.smirnova@example.net",
+    "full_name": "Наталья Смирнова",
+    "consent": true,
+    "consent_date": "2026-04-20",
+    "segments": [
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "aleksey.lebedev@example.com",
+    "full_name": "Алексей Лебедев",
+    "consent": true,
+    "consent_date": "2026-05-23",
+    "segments": []
+  },
+  {
+    "email": "tatyana.sokolova@example.org",
+    "full_name": "Татьяна Соколова",
+    "consent": true,
+    "consent_date": "2026-06-26",
+    "segments": [
+      "VIP"
+    ]
+  },
+  {
+    "email": "ivan.smirnov@example.net",
+    "full_name": "Иван Смирнов",
+    "consent": true,
+    "consent_date": "2026-07-01",
+    "segments": [
+      "Москва",
+      "Новые"
+    ]
+  },
+  {
+    "email": "kseniya.lebedeva@example.com",
+    "full_name": "Ксения Лебедева",
+    "consent": true,
+    "consent_date": "2026-08-04",
+    "segments": [
+      "VIP",
+      "Москва",
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "mikhail.vasilev@example.org",
+    "full_name": "Михаил Васильев",
+    "consent": true,
+    "consent_date": "2026-09-07",
+    "segments": [
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "darya.ivanova@example.net",
+    "full_name": "Дарья Иванова",
+    "consent": true,
+    "consent_date": "2026-10-10",
+    "segments": [
+      "VIP"
+    ]
+  },
+  {
+    "email": "nikita.volkov@example.com",
+    "full_name": "Никита Волков",
+    "consent": true,
+    "consent_date": "2026-01-13",
+    "segments": []
+  },
+  {
+    "email": "yuliya.popova@example.org",
+    "full_name": "Юлия Попова",
+    "consent": true,
+    "consent_date": "2026-02-16",
+    "segments": [
+      "Москва"
+    ]
+  },
+  {
+    "email": "egor.fedorov@example.net",
+    "full_name": "Егор Фёдоров",
+    "consent": true,
+    "consent_date": "2026-03-19",
+    "segments": [
+      "Санкт-Петербург",
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "irina.morozova@example.com",
+    "full_name": "Ирина Морозова",
+    "consent": true,
+    "consent_date": "2026-04-22",
+    "segments": [
+      "VIP",
+      "Москва",
+      "Постоянные"
+    ]
+  },
+  {
+    "email": "artem.kuznetsov@example.org",
+    "full_name": "Артём Кузнецов",
+    "consent": true,
+    "consent_date": "2026-05-25",
+    "segments": [
+      "VIP"
+    ]
+  },
+  {
+    "email": "alena.novikova@example.net",
+    "full_name": "Алёна Новикова",
+    "consent": true,
+    "consent_date": "2026-06-28",
+    "segments": [
+      "Москва"
+    ]
+  }
+]

@@ -1,3 +1,4 @@
+
 package com.mailforge.backend.client;
 
 import java.time.Instant;
@@ -8,6 +9,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.jpa.domain.JpaSort;
 
 import com.mailforge.backend.common.ApiException;
 import com.mailforge.backend.common.PageResponse;
@@ -23,9 +25,22 @@ public class ClientService {
 
     @Transactional(readOnly = true)
     public PageResponse<ClientResponse> list(String q, boolean includeArchived, int page, int size) {
-        Pageable pageable = PageResponse.pageable(page, size, Sort.by("id"));
+        Pageable pageable = PageResponse.pageable(
+                page,
+                size,
+                JpaSort.unsafe(
+                        "FUNCTION('split_part', fullName, ' ', 2)"
+                )
+                .and(Sort.by("fullName"))
+                .and(Sort.by("id"))
+        );
+
+
         String pattern = (q == null || q.isBlank()) ? "%" : "%" + q.strip().toLowerCase(Locale.ROOT) + "%";
-        return PageResponse.from(clients.search(pattern, includeArchived, pageable).map(ClientResponse::from));
+
+        return PageResponse.from(
+                clients.search(pattern, includeArchived, pageable).map(ClientResponse::from)
+        );
     }
 
     @Transactional(readOnly = true)
@@ -36,21 +51,37 @@ public class ClientService {
     @Transactional
     public ClientResponse create(ClientRequest request) {
         ensureEmailFree(request.email(), null);
+
         Instant consentAt = request.consentFlag() ? Instant.now() : null;
-        Client client = new Client(request.email(), request.fullName(), request.consentFlag(), consentAt);
+
+        Client client = new Client(
+                request.email(),
+                request.fullName(),
+                request.consentFlag(),
+                consentAt
+        );
+
         return save(client);
     }
 
     @Transactional
     public ClientResponse update(Long id, ClientRequest request) {
         Client client = find(id);
+
         if (client.isArchived()) {
-            throw ApiException.conflict("CLIENT_ARCHIVED", "Архивного клиента нельзя изменять");
+            throw ApiException.conflict(
+                    "CLIENT_ARCHIVED",
+                    "Архивного клиента нельзя изменять"
+            );
         }
+
         ensureEmailFree(request.email(), client.getId());
+
         client.setEmail(request.email());
         client.setFullName(request.fullName());
+
         applyConsent(client, request.consentFlag());
+
         return save(client);
     }
 
@@ -58,6 +89,7 @@ public class ClientService {
     public ClientResponse archive(Long id) {
         Client client = find(id);
         client.setArchived(true);
+
         return ClientResponse.from(clients.saveAndFlush(client));
     }
 
@@ -65,6 +97,7 @@ public class ClientService {
     public ClientResponse restore(Long id) {
         Client client = find(id);
         client.setArchived(false);
+
         return ClientResponse.from(clients.saveAndFlush(client));
     }
 
@@ -73,9 +106,11 @@ public class ClientService {
         if (consentFlag && !client.isConsentFlag()) {
             client.setConsentAt(Instant.now());
         }
+
         if (!consentFlag) {
             client.setConsentAt(null);
         }
+
         client.setConsentFlag(consentFlag);
     }
 
@@ -85,6 +120,7 @@ public class ClientService {
                 String message = existing.isArchived()
                         ? "Клиент с таким email уже есть в архиве, восстановите его"
                         : "Клиент с таким email уже есть";
+
                 throw ApiException.conflict("EMAIL_TAKEN", message);
             }
         });
@@ -95,11 +131,15 @@ public class ClientService {
         try {
             return ClientResponse.from(clients.saveAndFlush(client));
         } catch (DataIntegrityViolationException e) {
-            throw ApiException.conflict("EMAIL_TAKEN", "Клиент с таким email уже есть");
+            throw ApiException.conflict(
+                    "EMAIL_TAKEN",
+                    "Клиент с таким email уже есть"
+            );
         }
     }
 
     private Client find(Long id) {
-        return clients.findById(id).orElseThrow(() -> ApiException.notFound("Клиент"));
+        return clients.findById(id)
+                .orElseThrow(() -> ApiException.notFound("Клиент"));
     }
 }
