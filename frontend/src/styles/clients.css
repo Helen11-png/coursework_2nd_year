@@ -1,0 +1,275 @@
+.clients-page {
+  width: 100%;
+  max-width: 1200px;
+  padding-bottom: 40px;
+}
+
+/* Заголовок */
+.clients-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.clients-heading h1 {
+  margin: 0;
+  color: #252525;
+}
+
+.clients-counter {
+  padding: 12px 20px;
+  background: #c5e91c;
+  color: #252525;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+/* Поиск */
+.clients-search {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  background: #f6f5ee;
+  border-radius: 16px;
+}
+
+.clients-search-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 13px 16px;
+  border: 1px solid #cccccc;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #252525;
+  font: inherit;
+}
+
+.clients-find-button,
+.clients-reset-button {
+  padding: 13px 24px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clients-find-button {
+  background: #c5e91c;
+  color: #252525;
+  border: 1px solid #c5e91c;
+}
+
+.clients-reset-button {
+  background: #252525;
+  color: #ffffff;
+  border: 1px solid #252525;
+}
+
+.clients-find-button:hover {
+  background: #d7f44d;
+}
+
+.clients-reset-button:hover {
+  background: #444444;
+  color: #ffffff;
+}
+
+.clients-search button:focus-visible,
+.clients-pagination button:focus-visible {
+  outline: 2px solid #6f8500;
+  outline-offset: 3px;
+}
+
+/* Таблица */
+.clients-card {
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 16px;
+}
+
+.clients-card h2 {
+  margin: 0 0 20px;
+  color: #252525;
+  font-size: 24px;
+}
+
+.clients-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.clients-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #252525;
+}
+
+.clients-table th,
+.clients-table td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.clients-table th {
+  background: #f6f5ee;
+  font-weight: 600;
+}
+
+.clients-table tbody tr:hover {
+  background: #fafaf4;
+}
+
+.clients-empty {
+  padding: 40px 16px !important;
+  text-align: center !important;
+  color: #666666;
+}
+
+/* Переключение страниц */
+.clients-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.clients-pagination button {
+  padding: 9px 16px;
+  background: #252525;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.clients-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .clients-card {
+    padding: 16px;
+  }
+
+  .clients-search-input {
+    flex-basis: 100%;
+  }
+}
+
+/* Форма создания клиента */
+.clients-create-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  background: #f6f5ee;
+  border-radius: 16px;
+}
+
+.clients-create-form h2 {
+  margin: 0 0 8px;
+  color: #252525;
+  font-size: 24px;
+}
+
+.clients-create-form > label {
+  color: #252525;
+  font-weight: 500;
+}
+
+.clients-create-form input[type="email"],
+.clients-create-form input[type="text"] {
+  width: 100%;
+  max-width: 500px;
+  padding: 12px 16px;
+  border: 1px solid #cccccc;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #252525;
+  font: inherit;
+}
+
+.clients-create-form input:focus-visible {
+  outline: 2px solid #c5e91c;
+  outline-offset: 2px;
+}
+
+.clients-consent-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+.clients-consent-label input {
+  width: 18px;
+  height: 18px;
+  accent-color: #9dbb00;
+}
+
+.clients-create-error {
+  color: #b42318;
+}
+
+/* Кнопка редактирования клиента в таблице */
+.clients-edit-button {
+  padding: 8px 16px;
+  background: #252525;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.clients-edit-button:hover:not(:disabled) {
+  background: #444444;
+  color: #ffffff;
+}
+
+.clients-edit-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.clients-edit-button:focus-visible {
+  outline: 2px solid #c5e91c;
+  outline-offset: 3px;
+}
+
+/* Кнопки действий в таблице */
+.clients-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Переключатель архивных клиентов */
+.clients-archive-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #252525;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.clients-archive-filter input {
+  width: 18px;
+  height: 18px;
+  accent-color: #9dbb00;
+}
