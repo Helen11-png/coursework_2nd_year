@@ -279,7 +279,6 @@
   font-size: 14px;
 }
 
-/* Красная рамка у поля с ошибкой */
 .template-form input[aria-invalid="true"],
 .template-form textarea[aria-invalid="true"] {
   border-color: #b4232e;
@@ -303,4 +302,87 @@
 .template-restore-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+/* Кнопки переключения предпросмотра */
+.template-preview-toolbar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.template-preview-mode {
+  padding: 9px 20px;
+  border: 1px solid #cccccc;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #252525;
+  font: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Выбранный режим */
+.template-preview-mode.is-active {
+  background: #252525;
+  color: #ffffff;
+  border-color: #252525;
+}
+
+.template-preview-mode:focus-visible {
+  outline: 2px solid #91b509;
+  outline-offset: 3px;
+}
+
+/* Фон вокруг письма */
+.template-preview-stage {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  background: #eeeeee;
+  border-radius: 16px;
+  overflow-x: auto;
+}
+
+/* Обычный предпросмотр */
+.template-preview-frame {
+  display: block;
+  width: 100%;
+  height: 520px;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  background: #ffffff;
+  transition: width 0.2s ease;
+}
+
+/* Предпросмотр на телефоне */
+.template-preview-frame.is-mobile {
+  width: 375px;
+  max-width: 100%;
+}
+
+.templates-page-content > .templates-demo-button {
+  background: #252525;
+  color: #ffffff;
+  border-color: #252525;
+  margin-left: 12px;
+}
+
+.templates-page-content > .templates-demo-button:hover:not(:disabled) {
+  background: #444444;
+  color: #ffffff;
+}
+
+.templates-page-content > .templates-demo-button:focus-visible {
+  outline: 2px solid #c5e91c;
+  outline-offset: 3px;
+}
+
+/* Маленькие экраны */
+@media (max-width: 600px) {
+  .templates-page-content > .templates-demo-button {
+    margin-left: 0;
+  }
 }

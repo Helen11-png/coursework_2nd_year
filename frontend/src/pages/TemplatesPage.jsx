@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-
+import TemplatePreview from "../components/TemplatePreview.jsx";
 import {
   getTemplates,
   createTemplate,
@@ -9,6 +9,7 @@ import {
   restoreTemplate,
 } from "../api/templatesApi.js";
 
+import { demoTemplates } from "../data/demoTemplates.js";
 import "../styles/templates.css";
 
 function TemplatesPage() {
@@ -16,6 +17,11 @@ function TemplatesPage() {
   const [templates, setTemplates] = useState(null);
   const [error, setError] = useState("");
   const [includeArchived, setIncludeArchived] = useState(false);
+
+  // Загрузка демонстрационных шаблонов
+  const [demoLoading, setDemoLoading] = useState(false);
+  const [demoMessage, setDemoMessage] = useState("");
+  const [demoError, setDemoError] = useState("");
 
   // Форма создания или редактирования
   const [showForm, setShowForm] = useState(false);
@@ -41,6 +47,123 @@ function TemplatesPage() {
   // Восстановление из архива
   const [restoring, setRestoring] = useState(false);
   const [restoreError, setRestoreError] = useState("");
+
+  // Создание демонстрационных шаблонов
+
+  async function handleLoadDemoTemplates() {
+    if (demoLoading) return;
+
+    setDemoLoading(true);
+    setDemoMessage("");
+    setDemoError("");
+
+    try {
+      // Загружаем все шаблоны, в том числе архивные
+      const existingTemplates = await getTemplates(true);
+
+      const operations = [];
+      let unchanged = 0;
+      let skipped = 0;
+
+      // Проверяем каждый демонстрационный шаблон
+
+      for (const demo of demoTemplates) {
+        // Находим шаблоны с таким же названием
+        const matches = existingTemplates.filter(
+          (template) => template.name === demo.name,
+        );
+
+        // Если совпадений нет — создаём новый шаблон
+        if (matches.length === 0) {
+          operations.push({ type: "create", demo });
+          continue;
+        }
+
+        // Архивные шаблоны не изменяем
+        const activeMatches = matches.filter((template) => !template.archived);
+
+        if (activeMatches.length === 0) {
+          skipped++;
+          continue;
+        }
+
+        // Загружаем полный HTML всех активных совпадений
+        const versions = await Promise.all(
+          activeMatches.map((template) => getTemplate(template.id)),
+        );
+
+        // Проверяем, есть ли хотя бы один с таким же HTML
+        const identical = versions.some(
+          (template) => template.htmlBody === demo.htmlBody,
+        );
+
+        if (identical) {
+          unchanged++;
+          continue;
+        }
+
+        // Несколько разных версий — не выбираем случайную
+        if (versions.length > 1) {
+          skipped++;
+          continue;
+        }
+
+        // Одна активная версия с другим HTML — обновляем
+        operations.push({
+          type: "update",
+          id: versions[0].id,
+          demo,
+        });
+      }
+
+      const updates = operations.filter(
+        (operation) => operation.type === "update",
+      ).length;
+
+      // Подтверждаем перезапись существующих писем
+      if (updates > 0) {
+        const confirmed = window.confirm(
+          `Найдено ${updates} шаблонов с изменённым HTML.\n\n` +
+            "Обновить их содержимое из файлов проекта?\n" +
+            "Текущие версии в базе будут заменены.",
+        );
+
+        if (!confirmed) {
+          setDemoMessage("Загрузка отменена. Данные не изменены.");
+          return;
+        }
+      }
+
+      let created = 0;
+      let updated = 0;
+
+      // Выполняем создание и обновление
+      for (const operation of operations) {
+        if (operation.type === "create") {
+          await createTemplate(operation.demo);
+          created++;
+        } else {
+          await updateTemplate(operation.id, operation.demo);
+          updated++;
+        }
+      }
+
+      // Получаем обновлённый список
+      const refreshedTemplates = await getTemplates(includeArchived);
+
+      setTemplates(refreshedTemplates);
+      setError("");
+
+      setDemoMessage(
+        `Создано: ${created}. Обновлено: ${updated}. ` +
+          `Без изменений: ${unchanged}. Пропущено: ${skipped}.`,
+      );
+    } catch (err) {
+      setDemoError(err.message || "Не удалось загрузить шаблоны.");
+    } finally {
+      setDemoLoading(false);
+    }
+  }
 
   // Получение списка шаблонов
   useEffect(() => {
@@ -260,6 +383,25 @@ function TemplatesPage() {
           {showForm ? "Отменить" : "Создать шаблон"}
         </button>
 
+        {!showForm && (
+          <button
+            type="button"
+            className="templates-create-button templates-demo-button"
+            onClick={handleLoadDemoTemplates}
+            disabled={demoLoading || saving}
+          >
+            {demoLoading ? "Загружаем..." : "Загрузить шаблоны"}
+          </button>
+        )}
+
+        {demoMessage && <p role="status">{demoMessage}</p>}
+
+        {demoError && (
+          <p className="template-form-error" role="alert">
+            {demoError}
+          </p>
+        )}
+
         {/* Переключатель архивных шаблонов */}
         {!showForm && (
           <label className="templates-archive-filter">
@@ -437,6 +579,13 @@ function TemplatesPage() {
                   <h2>{openedTemplate.name}</h2>
 
                   <p>ID: {openedTemplate.id}</p>
+
+                  <h3>Предпросмотр письма</h3>
+
+                  <TemplatePreview
+                    html={openedTemplate.htmlBody}
+                    name={openedTemplate.name}
+                  />
 
                   <h3>HTML-код письма</h3>
 
