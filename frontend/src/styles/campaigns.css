@@ -1,3 +1,5 @@
+/* Общая область страницы */
+
 .campaigns-page {
   width: 100%;
   max-width: 1120px;
@@ -6,6 +8,8 @@
   color: #252525;
 }
 
+/* Заголовок страницы */
+
 .campaigns-header {
   margin-bottom: 28px;
 }
@@ -13,17 +17,22 @@
 .campaigns-header h1 {
   margin: 0;
   color: #252525;
-  font-size: 44px;
-  font-weight: 800;
-  line-height: 1.1;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.15;
 }
+
+/* Основная карточка */
 
 .campaigns-panel {
   overflow: hidden;
   background: #f6f5ee;
+  border: none;
   border-radius: 24px;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.05);
 }
+
+/* Темная шапка карточки */
 
 .campaigns-panel-header {
   padding: 26px 32px;
@@ -33,14 +42,18 @@
 .campaigns-panel-header h2 {
   margin: 0;
   color: #ffffff;
-  font-size: 26px;
-  font-weight: 700;
+  font-size: 25px;
+  font-weight: 600;
   line-height: 1.2;
 }
+
+/* Форма */
 
 .campaigns-form {
   padding: 0 32px 28px;
 }
+
+/* Отдельный этап */
 
 .campaigns-step {
   display: grid;
@@ -51,6 +64,8 @@
   border-bottom: 1px solid #dddcd2;
 }
 
+/* Левая часть этапа */
+
 .campaigns-step-info {
   display: flex;
   align-items: flex-start;
@@ -58,70 +73,97 @@
   min-width: 0;
 }
 
+/* Номер этапа */
+
 .campaigns-step-number {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+
   width: 48px;
   height: 48px;
+
   background: #252525;
   border-radius: 12px;
+
   color: #c5e91c;
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 600;
 }
+
+/* Название этапа */
 
 .campaigns-step-info h3 {
   margin: 2px 0 6px;
   color: #252525;
   font-size: 20px;
-  font-weight: 700;
-  line-height: 1.25;
+  font-weight: 600;
+  line-height: 1.3;
 }
+
+/* Описание этапа */
 
 .campaigns-step-info p {
   margin: 0;
   color: #666660;
   font-size: 14px;
+  font-weight: 400;
   line-height: 1.45;
 }
+
+/* Правая часть этапа */
 
 .campaigns-step-field {
   min-width: 0;
 }
 
+/* Подписи полей */
+
 .campaigns-step-field label {
   display: block;
   margin-bottom: 10px;
+
   color: #252525;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 500;
 }
+
+/* Выпадающие списки и поле даты */
 
 .campaigns-step-field select,
 .campaigns-step-field input {
   display: block;
+
   width: 100%;
   min-height: 56px;
   padding: 14px 18px;
+
   background: #ffffff;
   border: 1px solid #cac8bd;
   border-radius: 14px;
+
   color: #252525;
   font-family: inherit;
   font-size: 15px;
+  font-weight: 400;
+
   outline: none;
+
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease,
     transform 0.2s ease;
 }
 
+/* Наведение на поля */
+
 .campaigns-step-field select:hover:not(:disabled),
 .campaigns-step-field input:hover:not(:disabled) {
   border-color: #b7c95a;
 }
+
+/* Выбранное поле */
 
 .campaigns-step-field select:focus,
 .campaigns-step-field input:focus {
@@ -129,26 +171,35 @@
   box-shadow: 0 0 0 3px rgba(197, 233, 28, 0.22);
 }
 
+/* Недоступные поля */
+
 .campaigns-step-field select:disabled {
   background: #ecebe4;
   color: #7a7a74;
   cursor: not-allowed;
 }
 
+/* Сообщения об ошибках */
+
 .campaigns-field-error {
   margin: 10px 0 0;
   color: #ad3636;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
 }
+
+/* Вспомогательные сообщения */
 
 .campaigns-field-muted {
   margin: 10px 0 0;
   color: #6b6b65;
   font-size: 13px;
+  font-weight: 400;
   line-height: 1.4;
 }
+
+/* Нижняя часть формы */
 
 .campaigns-form-footer {
   display: flex;
@@ -156,20 +207,27 @@
   padding-top: 28px;
 }
 
+/* Кнопка проверки */
+
 .campaigns-check-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   min-height: 52px;
   padding: 12px 28px;
+
   background: #c5e91c;
   border: 1px solid #c5e91c;
   border-radius: 14px;
+
   color: #252525;
   font-family: inherit;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
+
   cursor: pointer;
+
   transition:
     background-color 0.2s ease,
     transform 0.2s ease,
@@ -191,14 +249,20 @@
   outline-offset: 3px;
 }
 
+/* Результат проверки формы */
+
 .campaigns-check-result {
   margin-top: 18px;
   padding: 14px 16px;
+
   border-radius: 12px;
+
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
 }
+
+/* Успешная проверка */
 
 .campaigns-check-result--success {
   background: #e9f3cc;
@@ -206,15 +270,19 @@
   border: 1px solid #d0e2a0;
 }
 
+/* Ошибка проверки */
+
 .campaigns-check-result--error {
   background: #f8e6e4;
   color: #983d34;
   border: 1px solid #e9c0bb;
 }
 
+/* Адаптивность */
+
 @media (max-width: 900px) {
   .campaigns-header h1 {
-    font-size: 38px;
+    font-size: 36px;
   }
 
   .campaigns-panel-header {
@@ -238,7 +306,7 @@
   }
 
   .campaigns-header h1 {
-    font-size: 32px;
+    font-size: 30px;
   }
 
   .campaigns-panel-header {
