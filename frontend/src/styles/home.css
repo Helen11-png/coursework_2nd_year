@@ -1,0 +1,255 @@
+/* Главная страница */
+.home-dashboard {
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 40px;
+}
+
+/* Большой баннер */
+.home-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  overflow: hidden;
+  padding: 55px 45px;
+  background: #242424;
+  color: #ffffff;
+  border-radius: 24px;
+}
+
+/* Декоративное зелёное свечение */
+.home-hero::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  right: -120px;
+  top: -130px;
+  border-radius: 50%;
+  background: #c5e91c;
+  opacity: 0.18;
+  filter: blur(40px);
+}
+
+.home-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.home-hero-label {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #c5e91c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.home-hero h1 {
+  margin-bottom: 22px;
+  color: #ffffff;
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.home-hero h1 span {
+  color: #c5e91c;
+}
+
+.home-hero-content p {
+  max-width: 440px;
+  margin-bottom: 28px;
+  color: #d3d3d3;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Фирменная кнопка */
+.home-hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 22px;
+  border-radius: 12px;
+  background: #c5e91c;
+  color: #242424;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+
+.home-hero-button:hover {
+  background: #d8f44d;
+  color: #242424;
+  transform: translateY(-3px);
+}
+
+/* Карточка с примером настоящего письма */
+.home-preview-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 470px;
+  min-width: 0;
+  justify-self: end;
+  padding: 14px;
+  border-radius: 20px;
+  background: #e9e9e2;
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.3);
+}
+
+/* Подпись над письмом */
+.home-letter-caption {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 8px 12px;
+  color: #555555;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* Само письмо */
+.home-letter {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+/* Тёмная шапка письма */
+.home-letter-header {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 30px 34px;
+  background: #252525;
+  color: #ffffff;
+}
+
+.home-letter-header::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  right: -60px;
+  bottom: -100px;
+  border: 28px solid rgba(197, 233, 28, 0.2);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.home-letter-logo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #c5e91c;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.home-letter-logo span {
+  font-size: 22px;
+}
+
+.home-letter-title {
+  margin-top: 24px;
+}
+
+.home-letter-title h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.home-letter-title h2 span {
+  color: #c5e91c;
+}
+
+/* Светлая часть письма */
+.home-letter-body {
+  padding: 25px 30px 20px;
+  color: #252525;
+}
+
+.home-letter-category {
+  color: #788e00;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.home-letter-body h3 {
+  margin: 12px 0;
+  color: #252525;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.home-letter-body p {
+  margin: 0 0 20px;
+  color: #555555;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* Небольшой декоративный блок */
+.home-letter-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #eff5d4;
+  color: #354000;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.home-letter-note span:first-child {
+  font-size: 22px;
+  color: #809900;
+}
+
+/* Подвал письма */
+.home-letter-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid #e8e8e8;
+}
+
+.home-letter-footer strong {
+  color: #252525;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.home-letter-footer span {
+  color: #888888;
+  font-size: 11px;
+}
+
+/* Адаптация для телефона */
+@media (max-width: 850px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+    padding: 32px 24px;
+    gap: 30px;
+  }
+
+  .home-preview-card {
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+    transform: none;
+  }
+}
