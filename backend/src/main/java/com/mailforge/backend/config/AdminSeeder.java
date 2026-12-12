@@ -10,15 +10,9 @@ import org.springframework.core.env.Profiles;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
+import org.springframework.core.annotation.Order;
 
-/**
- * Создаёт администратора по умолчанию при запуске приложения.
- *
- * <p>Логин и пароль берутся из переменных окружения ADMIN_LOGIN и ADMIN_PASSWORD
- * (в Docker их передаёт docker-compose из infra/.env). Логин сохраняется в колонку users.email.
- * <p>Запускается после миграций Flyway, поэтому таблицы и роли уже существуют.
- * Работает через JdbcTemplate, чтобы не зависеть от JPA-сущности пользователя (блок "Вход").
- */
+@Order(1)
 @Component
 public class AdminSeeder implements ApplicationRunner {
 

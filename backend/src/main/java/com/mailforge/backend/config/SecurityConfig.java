@@ -14,12 +14,9 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.http.HttpMethod;
 
-/**
- * Защита API: открыты только вход, Swagger и health, остальное для вошедших.
- * CSRF отключён осознанно (учебный проект, фронтенд на том же домене через nginx);
- * cookie сессии защищена SameSite=Lax (см. application.yml). К вопросу вернёмся перед выкладкой на сервер.
- */
+
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
@@ -29,10 +26,13 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/login",
-                                "/actuator/health/**", "/actuator/info",
-                                "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
-                        .anyRequest().authenticated())
+        .requestMatchers("/api/auth/login",
+                "/actuator/health/**", "/actuator/info",
+                "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+        .requestMatchers("/api/auth/**").authenticated()
+        .requestMatchers(HttpMethod.GET, "/api/**").authenticated()
+        .requestMatchers("/api/**").hasAnyRole("MARKETER", "ADMIN")
+        .anyRequest().authenticated())
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint(this::unauthorized)
                         .accessDeniedHandler(this::forbidden))
