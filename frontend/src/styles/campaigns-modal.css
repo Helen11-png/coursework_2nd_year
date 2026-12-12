@@ -1,0 +1,203 @@
+/* =========================================
+   МОДАЛЬНОЕ ОКНО СОЗДАНИЯ КАМПАНИИ
+   ========================================= */
+
+/* Заголовок страницы с кнопкой */
+
+.campaigns-header-with-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.campaigns-header-with-action h1 {
+  margin: 0;
+}
+
+/* Кнопка открытия окна */
+
+.campaigns-create-open-button {
+  padding: 13px 22px;
+  background: #c5e91c;
+  color: #252525;
+  border: none;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.campaigns-create-open-button:hover {
+  background: #d7f44d;
+}
+
+/* Уведомление после успешного создания */
+
+.campaigns-page-success {
+  margin-bottom: 22px;
+  padding: 16px 20px;
+  background: #e2edc3;
+  color: #354b12;
+  border: 1px solid #c9dfa0;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+/* Само модальное окно */
+
+.campaigns-create-dialog {
+  width: min(900px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 40px);
+  margin: auto;
+  padding: 0;
+
+  background: #f6f5ee;
+  color: #252525;
+
+  border: 1px solid #dedcd2;
+  border-radius: 20px;
+
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+}
+
+/* Затемнение фона */
+
+.campaigns-create-dialog::backdrop {
+  background: rgba(15, 15, 15, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+/* Тёмная шапка */
+
+.campaigns-dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 22px 28px;
+  background: #252525;
+  color: #ffffff;
+}
+
+.campaigns-dialog-header h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+/* Крестик закрытия */
+
+.campaigns-dialog-close {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  background: transparent;
+  color: #ffffff;
+
+  border: 1px solid #777777;
+  border-radius: 10px;
+
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.campaigns-dialog-close:hover:not(:disabled) {
+  background: #444444;
+}
+
+.campaigns-dialog-close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Форма внутри окна */
+
+.campaigns-create-dialog .campaigns-modal-form {
+  margin: 0;
+  padding: 24px 28px 28px;
+  background: transparent;
+}
+
+/* Кнопки сохранения и отмены */
+
+.campaigns-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.campaigns-modal-cancel {
+  padding: 13px 20px;
+  background: #e8e7dd;
+  color: #252525;
+  border: 1px solid #d0cec4;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.campaigns-modal-cancel:hover:not(:disabled) {
+  background: #deddd3;
+}
+
+.campaigns-modal-cancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Выделение элементов с клавиатуры */
+
+.campaigns-create-dialog button:focus-visible,
+.campaigns-create-open-button:focus-visible {
+  outline: 2px solid #91b509;
+  outline-offset: 3px;
+}
+
+/* Маленькие экраны */
+
+@media (max-width: 600px) {
+  .campaigns-create-dialog {
+    width: calc(100vw - 20px);
+    max-height: calc(100vh - 20px);
+    border-radius: 16px;
+  }
+
+  .campaigns-dialog-header {
+    padding: 18px 20px;
+  }
+
+  .campaigns-dialog-header h2 {
+    font-size: 21px;
+  }
+
+  .campaigns-create-dialog .campaigns-modal-form {
+    padding: 20px;
+  }
+
+  .campaigns-header-with-action {
+    align-items: flex-start;
+  }
+}

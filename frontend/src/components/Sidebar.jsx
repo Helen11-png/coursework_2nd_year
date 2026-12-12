@@ -1,6 +1,18 @@
 import { NavLink } from "react-router";
 
 function Sidebar({ menuItems }) {
+  // Добавляем аналитику, если её ещё нет
+  // в общем списке пунктов меню.
+  const navigationItems = menuItems.some((item) => item.path === "/analytics")
+    ? menuItems
+    : [
+        ...menuItems,
+        {
+          path: "/analytics",
+          name: "Аналитика",
+        },
+      ];
+
   return (
     <aside className="sidebar">
       <div className="sidebar-brand">
@@ -10,7 +22,7 @@ function Sidebar({ menuItems }) {
       </div>
 
       <nav aria-label="Главное меню">
-        {menuItems.map((item) => (
+        {navigationItems.map((item) => (
           <NavLink
             key={item.path}
             to={item.path}
