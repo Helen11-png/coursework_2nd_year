@@ -168,3 +168,25 @@ FAILED                        ни одно письмо не доставлен
 | `analyst@mailforge.local` | `Demo12345` | аналитик |
 
 Администратор: логин и пароль из `infra/.env` (`ADMIN_LOGIN`, `ADMIN_PASSWORD`).
+
+## KPI, настройки и аудит
+
+Все ответы в формате ошибок из `api-errors.md`.
+
+### GET /api/kpi
+Доступно всем вошедшим. Сводка по всем кампаниям: `campaigns`, `sent`, `failed`, `queued`, `successRate` (в процентах, `null`, пока нет завершённых отправок), `queuedWithoutConsent` (должно быть `0`), `kpiThreshold`, `kpiReached`.
+
+### GET /api/settings (только ADMIN)
+Список настроек: `[{ "key": "retry.max_attempts", "value": "3", "description": "...", "min": 1, "max": 10 }]`.
+
+### PUT /api/settings/{key} (только ADMIN)
+Тело: `{ "value": "5" }`. Значение целое, в пределах `min`..`max` из списка. Ответ: обновлённая настройка. Ошибки: `400 INVALID_SETTING_VALUE`, `404 SETTING_NOT_FOUND`.
+
+### GET /api/audit?entityType=&action=&page=0&size=20 (только ADMIN)
+Страница журнала действий, новые сверху: `id`, `userId`, `userEmail`, `action`, `entityType`, `entityId`, `details` (JSON в виде текста), `createdAt`.
+
+### Выгрузка CSV
+`GET /api/reports/campaigns/{id}/report.csv` (то же, что `/export`).
+
+### Блокировка входа
+После 5 неверных паролей подряд `POST /api/auth/login` отвечает `423 ACCOUNT_LOCKED` в течение 15 минут, даже если пароль верный.

@@ -31,7 +31,7 @@ public class ReportController {
         return service.campaign(id);
     }
 
-    @GetMapping("/campaigns/{id}/export")
+    @GetMapping({"/campaigns/{id}/export", "/campaigns/{id}/report.csv"})
     public ResponseEntity<byte[]> export(@PathVariable Long id) {
         byte[] body = service.exportCsv(id).getBytes(StandardCharsets.UTF_8);
         return ResponseEntity.ok()
