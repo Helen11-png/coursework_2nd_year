@@ -319,26 +319,30 @@ function ClientsPage() {
       <div className="clients-heading">
         <h1>Клиенты</h1>
 
-        <button
-          type="button"
-          className="clients-reset-button"
-          onClick={handleToggleCreateForm}
-          disabled={creating}
-          aria-expanded={showCreateForm}
-        >
-          {showCreateForm ? "Отменить" : "Добавить клиента"}
-        </button>
+        <div className="clients-header-actions">
+          <button
+            type="button"
+            className="clients-reset-button"
+            onClick={handleToggleCreateForm}
+            disabled={creating}
+            aria-expanded={showCreateForm}
+          >
+            {showCreateForm ? "Отменить" : "Добавить клиента"}
+          </button>
 
-        <button
-          type="button"
-          className="clients-find-button"
-          onClick={handleLoadDemoClients}
-          disabled={demoLoading}
-        >
-          {demoLoading ? "Загружаем..." : "Загрузить тестовых клиентов"}
-        </button>
+          <button
+            type="button"
+            className="clients-find-button"
+            onClick={handleLoadDemoClients}
+            disabled={demoLoading}
+          >
+            {demoLoading ? "Загружаем..." : "Загрузить тестовых клиентов"}
+          </button>
 
-        <span className="clients-counter">Всего клиентов: {totalClients}</span>
+          <span className="clients-counter">
+            Всего клиентов: {totalClients}
+          </span>
+        </div>
       </div>
 
       {/* Сообщение об успешном создании */}
@@ -407,43 +411,6 @@ function ClientsPage() {
         </form>
       )}
 
-      {/* Поиск клиентов */}
-      <form className="clients-search" onSubmit={handleSearch}>
-        <input
-          type="search"
-          className="clients-search-input"
-          placeholder="Поиск по имени или email"
-          aria-label="Поиск клиентов"
-          value={searchText}
-          onChange={(event) => setSearchText(event.target.value)}
-        />
-
-        <button type="submit" className="clients-find-button">
-          Найти
-        </button>
-
-        <button
-          type="button"
-          className="clients-reset-button"
-          onClick={handleReset}
-        >
-          Сбросить
-        </button>
-
-        <label className="clients-archive-filter">
-          <input
-            type="checkbox"
-            checked={includeArchived}
-            onChange={(event) => {
-              setIncludeArchived(event.target.checked);
-              setPage(0);
-              setResult(null);
-            }}
-          />
-          Показать архивные
-        </label>
-      </form>
-
       {/* Сообщения о загрузке тестовых клиентов */}
       {demoMessage && <p role="status">{demoMessage}</p>}
 
@@ -456,7 +423,46 @@ function ClientsPage() {
         </p>
       )}
       <div className="clients-card">
-        <h2>Список клиентов</h2>
+        <div className="clients-card-heading">
+          <h2>Список клиентов</h2>
+        </div>
+
+        {/* Поиск клиентов */}
+        <form className="clients-search" onSubmit={handleSearch}>
+          <input
+            type="search"
+            className="clients-search-input"
+            placeholder="Поиск по имени или email"
+            aria-label="Поиск клиентов"
+            value={searchText}
+            onChange={(event) => setSearchText(event.target.value)}
+          />
+
+          <button type="submit" className="clients-find-button">
+            Найти
+          </button>
+
+          <button
+            type="button"
+            className="clients-reset-button"
+            onClick={handleReset}
+          >
+            Сбросить
+          </button>
+
+          <label className="clients-archive-filter">
+            <input
+              type="checkbox"
+              checked={includeArchived}
+              onChange={(event) => {
+                setIncludeArchived(event.target.checked);
+                setPage(0);
+                setResult(null);
+              }}
+            />
+            Показать архивные
+          </label>
+        </form>
 
         {error && <p role="alert">Ошибка: {error}</p>}
 
