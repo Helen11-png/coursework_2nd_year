@@ -101,6 +101,7 @@ docker compose ps
 | Правила проверки импорта клиентов | [docs/import-validation-rules.md](docs/import-validation-rules.md) |
 | Проверки по сценариям шаблонов | [docs/templates-test-checklist.md](docs/templates-test-checklist.md) |
 | Формат импорта и тестовые случаи 1С | [1c/docs/import-format.md](1c/docs/import-format.md), [1c/docs/test-cases.md](1c/docs/test-cases.md) |
+| Аналитическая записка, методика замеров NFR | [docs/05-analytics-note.md](docs/05-analytics-note.md) |
 | Схемы C4 и ERD | папка [docs/](docs/) (файлы `.png`) |
 | Устав, карточка проекта, анализ рынка, комплект документов практик 5–6 | папка [docs/](docs/) (файлы `.docx`) |
 | Доска задач | [Вставить адрес доски команды.] |
