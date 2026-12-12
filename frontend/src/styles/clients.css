@@ -273,3 +273,136 @@
   height: 18px;
   accent-color: #9dbb00;
 }
+
+/* ====================================================
+   Единое расположение с Кампаниями и Сегментами
+   ==================================================== */
+.clients-page {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 0 40px;
+  color: #252525;
+}
+
+.clients-heading {
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.clients-heading h1 {
+  margin: 0;
+  color: #252525;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.clients-header-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.clients-counter {
+  white-space: nowrap;
+}
+
+.clients-card {
+  padding: 0 0 28px;
+  overflow: hidden;
+  background: #f6f5ee;
+  border: 1px solid #e1dfd5;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.045);
+}
+
+.clients-card-heading {
+  padding: 24px 28px 20px;
+}
+
+.clients-card-heading h2 {
+  margin: 0;
+  color: #252525;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.clients-card .clients-search {
+  margin: 0;
+  padding: 0 28px 24px;
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 1px solid #e1dfd5;
+}
+
+.clients-card .clients-table-wrapper {
+  width: auto;
+  margin: 20px 28px 0;
+  overflow-x: auto;
+  border: 1px solid #ceccc2;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.clients-card .clients-table {
+  min-width: 800px;
+  color: #252525;
+}
+
+.clients-card .clients-table th {
+  background: #252525;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.clients-card .clients-table td {
+  background: #f1f1f1;
+  border-bottom-color: #d5d5d2;
+}
+
+.clients-card .clients-table tbody tr:hover td {
+  background: #e9ecd9;
+}
+
+.clients-card > p {
+  margin: 20px 28px;
+}
+
+.clients-card .clients-pagination {
+  margin: 22px 28px 0;
+}
+
+@media (max-width: 768px) {
+  .clients-heading h1 {
+    font-size: 34px;
+  }
+
+  .clients-card-heading {
+    padding: 20px;
+  }
+
+  .clients-card .clients-search {
+    padding: 0 20px 20px;
+  }
+
+  .clients-card .clients-table-wrapper {
+    margin: 20px 20px 0;
+  }
+
+  .clients-card .clients-pagination {
+    margin: 20px 20px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .clients-heading h1 {
+    font-size: 30px;
+  }
+
+  .clients-header-actions {
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,310 @@
+/* =========================================
+   ЖУРНАЛ ДОСТАВКИ MAILFORGE
+   ========================================= */
+
+.delivery-page {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 0 40px;
+  color: #252525;
+}
+
+/* Заголовок страницы */
+
+.delivery-page-header {
+  margin-bottom: 28px;
+}
+
+.delivery-page-header h1 {
+  margin: 0;
+  color: #252525;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Основная карточка */
+
+.delivery-panel {
+  overflow: hidden;
+  background: #f6f5ee;
+  border: 1px solid #e1dfd5;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.045);
+}
+
+.delivery-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 25px 28px 20px;
+}
+
+.delivery-panel-heading h2 {
+  margin: 0;
+  color: #252525;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+/* Метка подключения API */
+
+.delivery-api-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 13px;
+  background: #e7e6dc;
+  border-radius: 9px;
+  color: #55554d;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Поле выбора кампании */
+
+.delivery-toolbar {
+  padding: 0 28px 24px;
+}
+
+.delivery-filter {
+  max-width: 420px;
+}
+
+.delivery-filter label {
+  display: block;
+  margin-bottom: 9px;
+  color: #252525;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.delivery-filter select {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 11px 15px;
+  background: #ffffff;
+  border: 1px solid #ceccc2;
+  border-radius: 11px;
+  color: #252525;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.delivery-filter select:disabled {
+  background: #eeede7;
+  color: #777770;
+  cursor: not-allowed;
+}
+
+/* Обозначения статусов */
+
+.delivery-status-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 28px;
+  border-top: 1px solid #e2e0d6;
+}
+
+.delivery-legend-title {
+  color: #55554f;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.delivery-legend-items {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.delivery-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.delivery-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Ожидает отправки */
+
+.delivery-status--queued {
+  background: #eee8d7;
+  color: #80621e;
+}
+
+/* Успешная отправка */
+
+.delivery-status--sent {
+  background: #e1edbd;
+  color: #435b13;
+}
+
+/* Ошибка отправки */
+
+.delivery-status--failed {
+  background: #f5dfda;
+  color: #a04438;
+}
+
+/* Таблица */
+
+.delivery-table-container {
+  margin: 0 28px 28px;
+  overflow-x: auto;
+  border: 1px solid #cfcec5;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.delivery-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.delivery-table thead {
+  background: #252525;
+}
+
+.delivery-table th {
+  padding: 18px 17px;
+  background: #252525;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.delivery-table th:first-child {
+  border-top-left-radius: 12px;
+}
+
+.delivery-table th:last-child {
+  border-top-right-radius: 12px;
+}
+
+.delivery-table td {
+  padding: 17px;
+  background: #ffffff;
+  border-bottom: 1px solid #e4e3db;
+  color: #252525;
+  font-size: 14px;
+  font-weight: 400;
+  vertical-align: middle;
+}
+
+.delivery-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Пустое состояние */
+
+.delivery-empty-cell {
+  padding: 0 !important;
+}
+
+.delivery-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 65px 24px;
+  text-align: center;
+}
+
+.delivery-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  background: #e6edcc;
+  border-radius: 18px;
+  color: #252525;
+  font-size: 32px;
+}
+
+.delivery-empty h3 {
+  margin: 4px 0 0;
+  color: #252525;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.delivery-empty p {
+  max-width: 440px;
+  margin: 0;
+  color: #64645d;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Адаптивность */
+
+@media (max-width: 768px) {
+  .delivery-page-header h1 {
+    font-size: 34px;
+  }
+
+  .delivery-panel-heading {
+    padding: 21px 20px 18px;
+  }
+
+  .delivery-panel-heading h2 {
+    font-size: 21px;
+  }
+
+  .delivery-toolbar {
+    padding: 0 20px 20px;
+  }
+
+  .delivery-status-legend {
+    padding: 16px 20px;
+  }
+
+  .delivery-table-container {
+    margin: 0 20px 20px;
+  }
+
+  .delivery-empty {
+    padding: 50px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .delivery-page {
+    padding: 8px 0 28px;
+  }
+
+  .delivery-page-header h1 {
+    font-size: 30px;
+  }
+
+  .delivery-panel {
+    border-radius: 16px;
+  }
+
+  .delivery-panel-heading {
+    align-items: flex-start;
+  }
+}

@@ -369,294 +369,306 @@ function TemplatesPage() {
   }
 
   return (
-    <div className="page-heading">
-      <div className="templates-page-content">
+    <section className="templates-page">
+      <header className="templates-page-header">
         <h1>Шаблоны</h1>
-
-        {/* Кнопка создания шаблона */}
-        <button
-          type="button"
-          className="templates-create-button"
-          onClick={handleToggleForm}
-          disabled={saving}
-        >
-          {showForm ? "Отменить" : "Создать шаблон"}
-        </button>
-
-        {!showForm && (
+        <div className="templates-header-actions">
+          {/* Кнопка создания шаблона */}
           <button
             type="button"
-            className="templates-create-button templates-demo-button"
-            onClick={handleLoadDemoTemplates}
-            disabled={demoLoading || saving}
+            className="templates-create-button"
+            onClick={handleToggleForm}
+            disabled={saving}
           >
-            {demoLoading ? "Загружаем..." : "Загрузить шаблоны"}
+            {showForm ? "Отменить" : "Создать шаблон"}
           </button>
-        )}
 
-        {demoMessage && <p role="status">{demoMessage}</p>}
-
-        {demoError && (
-          <p className="template-form-error" role="alert">
-            {demoError}
-          </p>
-        )}
-
-        {/* Переключатель архивных шаблонов */}
-        {!showForm && (
-          <label className="templates-archive-filter">
-            <input
-              type="checkbox"
-              checked={includeArchived}
-              onChange={(event) => {
-                setTemplates(null);
-                setError("");
-                setOpenedTemplate(null);
-                setOpenError("");
-                setIncludeArchived(event.target.checked);
-              }}
-            />
-            Показать архивные
-          </label>
-        )}
-
-        {/* Форма создания или редактирования */}
-        {showForm && (
-          <form
-            className="template-form"
-            onSubmit={handleSaveTemplate}
-            noValidate
-          >
-            <h2>
-              {editingId === null ? "Новый шаблон" : "Редактирование шаблона"}
-            </h2>
-
-            {/* Название шаблона */}
-            <label htmlFor="template-name">Название шаблона</label>
-
-            <input
-              id="template-name"
-              type="text"
-              value={templateName}
-              onChange={(event) => {
-                setTemplateName(event.target.value);
-
-                // Очищаем старую ошибку названия
-                setServerFieldErrors((previous) => ({
-                  ...previous,
-                  name: "",
-                }));
-              }}
-              placeholder="Название шаблона"
-              maxLength={200}
-              aria-invalid={Boolean(
-                (triedSave && !templateName.trim()) || serverFieldErrors.name,
-              )}
-              required
-            />
-
-            {/* Ошибка названия */}
-            {((triedSave && !templateName.trim()) ||
-              serverFieldErrors.name) && (
-              <p className="template-field-error" role="alert">
-                {serverFieldErrors.name || "Введите название шаблона."}
-              </p>
-            )}
-
-            {/* HTML-код письма */}
-            <label htmlFor="template-body">HTML-код письма</label>
-
-            <textarea
-              id="template-body"
-              rows="8"
-              value={htmlBody}
-              onChange={(event) => {
-                setHtmlBody(event.target.value);
-
-                // Очищаем старую ошибку HTML
-                setServerFieldErrors((previous) => ({
-                  ...previous,
-                  htmlBody: "",
-                }));
-              }}
-              placeholder="<h1>Здравствуйте!</h1>"
-              aria-invalid={Boolean(
-                (triedSave && !htmlBody.trim()) || serverFieldErrors.htmlBody,
-              )}
-              required
-            />
-
-            {/* Ошибка HTML-кода */}
-            {((triedSave && !htmlBody.trim()) ||
-              serverFieldErrors.htmlBody) && (
-              <p className="template-field-error" role="alert">
-                {serverFieldErrors.htmlBody || "Введите HTML-код письма."}
-              </p>
-            )}
-
-            {/* Общая ошибка сохранения */}
-            {saveError && (
-              <p className="template-form-error" role="alert">
-                {saveError}
-              </p>
-            )}
-
-            <button type="submit" disabled={saving}>
-              {saving
-                ? "Сохраняем..."
-                : editingId === null
-                  ? "Сохранить шаблон"
-                  : "Сохранить изменения"}
+          {!showForm && (
+            <button
+              type="button"
+              className="templates-create-button templates-demo-button"
+              onClick={handleLoadDemoTemplates}
+              disabled={demoLoading || saving}
+            >
+              {demoLoading ? "Загружаем..." : "Загрузить шаблоны"}
             </button>
-          </form>
-        )}
+          )}
+        </div>
+      </header>
 
-        {/* Список шаблонов */}
-        {!showForm &&
-          (error ? (
-            <p role="alert">Ошибка загрузки: {error}</p>
-          ) : templates === null ? (
-            <p>Загружаем шаблоны...</p>
-          ) : templates.length === 0 ? (
-            <div className="templates-empty">
-              <p>Пока нет шаблонов писем.</p>
-              <p>Здесь появятся созданные шаблоны.</p>
-            </div>
-          ) : (
-            <>
-              <table className="templates-table">
-                <thead>
-                  <tr>
-                    <th>Название</th>
-                    <th>ID</th>
-                    <th>Статус</th>
-                    <th>Действие</th>
-                  </tr>
-                </thead>
+      {demoMessage && <p role="status">{demoMessage}</p>}
 
-                <tbody>
-                  {templates.map((template) => (
-                    <tr key={template.id}>
-                      <td>{template.name}</td>
-                      <td>{template.id}</td>
+      {demoError && (
+        <p className="template-form-error" role="alert">
+          {demoError}
+        </p>
+      )}
 
-                      {/* Статус шаблона */}
-                      <td>
-                        <span
-                          className={
-                            template.archived
-                              ? "template-status archived"
-                              : "template-status active"
-                          }
-                        >
-                          {template.archived ? "В архиве" : "Активный"}
-                        </span>
-                      </td>
+      {/* Форма создания или редактирования */}
+      {showForm && (
+        <form
+          className="template-form"
+          onSubmit={handleSaveTemplate}
+          noValidate
+        >
+          <h2>
+            {editingId === null ? "Новый шаблон" : "Редактирование шаблона"}
+          </h2>
 
-                      <td>
+          {/* Название шаблона */}
+          <label htmlFor="template-name">Название шаблона</label>
+
+          <input
+            id="template-name"
+            type="text"
+            value={templateName}
+            onChange={(event) => {
+              setTemplateName(event.target.value);
+
+              // Очищаем старую ошибку названия
+              setServerFieldErrors((previous) => ({
+                ...previous,
+                name: "",
+              }));
+            }}
+            placeholder="Название шаблона"
+            maxLength={200}
+            aria-invalid={Boolean(
+              (triedSave && !templateName.trim()) || serverFieldErrors.name,
+            )}
+            required
+          />
+
+          {/* Ошибка названия */}
+          {((triedSave && !templateName.trim()) || serverFieldErrors.name) && (
+            <p className="template-field-error" role="alert">
+              {serverFieldErrors.name || "Введите название шаблона."}
+            </p>
+          )}
+
+          {/* HTML-код письма */}
+          <label htmlFor="template-body">HTML-код письма</label>
+
+          <textarea
+            id="template-body"
+            rows="8"
+            value={htmlBody}
+            onChange={(event) => {
+              setHtmlBody(event.target.value);
+
+              // Очищаем старую ошибку HTML
+              setServerFieldErrors((previous) => ({
+                ...previous,
+                htmlBody: "",
+              }));
+            }}
+            placeholder="<h1>Здравствуйте!</h1>"
+            aria-invalid={Boolean(
+              (triedSave && !htmlBody.trim()) || serverFieldErrors.htmlBody,
+            )}
+            required
+          />
+
+          {/* Ошибка HTML-кода */}
+          {((triedSave && !htmlBody.trim()) || serverFieldErrors.htmlBody) && (
+            <p className="template-field-error" role="alert">
+              {serverFieldErrors.htmlBody || "Введите HTML-код письма."}
+            </p>
+          )}
+
+          {/* Общая ошибка сохранения */}
+          {saveError && (
+            <p className="template-form-error" role="alert">
+              {saveError}
+            </p>
+          )}
+
+          <button type="submit" disabled={saving}>
+            {saving
+              ? "Сохраняем..."
+              : editingId === null
+                ? "Сохранить шаблон"
+                : "Сохранить изменения"}
+          </button>
+        </form>
+      )}
+
+      {/* Общая карточка списка шаблонов */}
+      {!showForm && (
+        <section
+          className="templates-card"
+          aria-labelledby="templates-list-title"
+        >
+          <div className="templates-card-header">
+            <h2 id="templates-list-title">Список шаблонов</h2>
+            {/* Переключатель архивных шаблонов */}
+            {!showForm && (
+              <label className="templates-archive-filter">
+                <input
+                  type="checkbox"
+                  checked={includeArchived}
+                  onChange={(event) => {
+                    setTemplates(null);
+                    setError("");
+                    setOpenedTemplate(null);
+                    setOpenError("");
+                    setIncludeArchived(event.target.checked);
+                  }}
+                />
+                Показать архивные
+              </label>
+            )}
+          </div>
+
+          {/* Список шаблонов */}
+          {!showForm &&
+            (error ? (
+              <p role="alert">Ошибка загрузки: {error}</p>
+            ) : templates === null ? (
+              <p>Загружаем шаблоны...</p>
+            ) : templates.length === 0 ? (
+              <div className="templates-empty">
+                <p>Пока нет шаблонов писем.</p>
+                <p>Здесь появятся созданные шаблоны.</p>
+              </div>
+            ) : (
+              <>
+                <div className="templates-table-scroll">
+                  <table className="templates-table">
+                    <thead>
+                      <tr>
+                        <th>Название</th>
+                        <th>ID</th>
+                        <th>Статус</th>
+                        <th>Действие</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      {templates.map((template) => (
+                        <tr key={template.id}>
+                          <td>{template.name}</td>
+                          <td>{template.id}</td>
+
+                          {/* Статус шаблона */}
+                          <td>
+                            <span
+                              className={
+                                template.archived
+                                  ? "template-status archived"
+                                  : "template-status active"
+                              }
+                            >
+                              {template.archived ? "В архиве" : "Активный"}
+                            </span>
+                          </td>
+
+                          <td>
+                            <button
+                              type="button"
+                              onClick={() => handleOpenTemplate(template.id)}
+                              disabled={opening || archiving || restoring}
+                            >
+                              Открыть
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Загрузка выбранного шаблона */}
+                {opening && <p>Открываем шаблон...</p>}
+
+                {/* Ошибка открытия */}
+                {openError && <p role="alert">{openError}</p>}
+
+                {/* Просмотр отдельного шаблона */}
+                {openedTemplate && (
+                  <section className="template-details">
+                    <h2>{openedTemplate.name}</h2>
+
+                    <p>ID: {openedTemplate.id}</p>
+
+                    <h3>Предпросмотр письма</h3>
+
+                    <TemplatePreview
+                      html={openedTemplate.htmlBody}
+                      name={openedTemplate.name}
+                    />
+
+                    <h3>HTML-код письма</h3>
+
+                    <pre>{openedTemplate.htmlBody}</pre>
+
+                    <div className="template-detail-actions">
+                      {/* Кнопки активного шаблона */}
+                      {!openedTemplate.archived && (
+                        <>
+                          <button
+                            type="button"
+                            className="template-edit-button"
+                            onClick={handleEditTemplate}
+                            disabled={archiving || restoring}
+                          >
+                            Редактировать
+                          </button>
+
+                          <button
+                            type="button"
+                            className="template-archive-button"
+                            onClick={handleArchiveTemplate}
+                            disabled={archiving || restoring}
+                          >
+                            {archiving ? "Архивируем..." : "В архив"}
+                          </button>
+                        </>
+                      )}
+
+                      {/* Кнопка архивного шаблона */}
+                      {openedTemplate.archived && (
                         <button
                           type="button"
-                          onClick={() => handleOpenTemplate(template.id)}
-                          disabled={opening || archiving || restoring}
+                          className="template-restore-button"
+                          onClick={handleRestoreTemplate}
+                          disabled={restoring}
                         >
-                          Открыть
+                          {restoring ? "Восстанавливаем..." : "Восстановить"}
                         </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                      )}
 
-              {/* Загрузка выбранного шаблона */}
-              {opening && <p>Открываем шаблон...</p>}
-
-              {/* Ошибка открытия */}
-              {openError && <p role="alert">{openError}</p>}
-
-              {/* Просмотр отдельного шаблона */}
-              {openedTemplate && (
-                <section className="template-details">
-                  <h2>{openedTemplate.name}</h2>
-
-                  <p>ID: {openedTemplate.id}</p>
-
-                  <h3>Предпросмотр письма</h3>
-
-                  <TemplatePreview
-                    html={openedTemplate.htmlBody}
-                    name={openedTemplate.name}
-                  />
-
-                  <h3>HTML-код письма</h3>
-
-                  <pre>{openedTemplate.htmlBody}</pre>
-
-                  <div className="template-detail-actions">
-                    {/* Кнопки активного шаблона */}
-                    {!openedTemplate.archived && (
-                      <>
-                        <button
-                          type="button"
-                          className="template-edit-button"
-                          onClick={handleEditTemplate}
-                          disabled={archiving || restoring}
-                        >
-                          Редактировать
-                        </button>
-
-                        <button
-                          type="button"
-                          className="template-archive-button"
-                          onClick={handleArchiveTemplate}
-                          disabled={archiving || restoring}
-                        >
-                          {archiving ? "Архивируем..." : "В архив"}
-                        </button>
-                      </>
-                    )}
-
-                    {/* Кнопка архивного шаблона */}
-                    {openedTemplate.archived && (
+                      {/* Закрытие карточки */}
                       <button
                         type="button"
-                        className="template-restore-button"
-                        onClick={handleRestoreTemplate}
-                        disabled={restoring}
+                        className="template-close-button"
+                        onClick={() => setOpenedTemplate(null)}
+                        disabled={archiving || restoring}
                       >
-                        {restoring ? "Восстанавливаем..." : "Восстановить"}
+                        Закрыть
                       </button>
+                    </div>
+
+                    {/* Ошибка архивирования */}
+                    {archiveError && (
+                      <p className="template-form-error" role="alert">
+                        {archiveError}
+                      </p>
                     )}
 
-                    {/* Закрытие карточки */}
-                    <button
-                      type="button"
-                      className="template-close-button"
-                      onClick={() => setOpenedTemplate(null)}
-                      disabled={archiving || restoring}
-                    >
-                      Закрыть
-                    </button>
-                  </div>
-
-                  {/* Ошибка архивирования */}
-                  {archiveError && (
-                    <p className="template-form-error" role="alert">
-                      {archiveError}
-                    </p>
-                  )}
-
-                  {/* Ошибка восстановления */}
-                  {restoreError && (
-                    <p className="template-form-error" role="alert">
-                      {restoreError}
-                    </p>
-                  )}
-                </section>
-              )}
-            </>
-          ))}
-      </div>
-    </div>
+                    {/* Ошибка восстановления */}
+                    {restoreError && (
+                      <p className="template-form-error" role="alert">
+                        {restoreError}
+                      </p>
+                    )}
+                  </section>
+                )}
+              </>
+            ))}
+        </section>
+      )}
+    </section>
   );
 }
 

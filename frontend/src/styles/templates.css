@@ -134,7 +134,7 @@
   cursor: not-allowed;
 }
 
-.main-content .page-heading .template-form-error {
+.templates-page .template-form-error {
   color: #b4232e;
   font-size: 14px;
 }
@@ -273,7 +273,7 @@
 }
 
 /* Сообщения об ошибках под полями */
-.main-content .page-heading .template-field-error {
+.templates-page .template-field-error {
   margin: -12px 0 12px;
   color: #b4232e;
   font-size: 14px;
@@ -363,26 +363,179 @@
   max-width: 100%;
 }
 
-.templates-page-content > .templates-demo-button {
+.templates-header-actions > .templates-demo-button {
   background: #252525;
   color: #ffffff;
   border-color: #252525;
   margin-left: 12px;
 }
 
-.templates-page-content > .templates-demo-button:hover:not(:disabled) {
+.templates-header-actions > .templates-demo-button:hover:not(:disabled) {
   background: #444444;
   color: #ffffff;
 }
 
-.templates-page-content > .templates-demo-button:focus-visible {
+.templates-header-actions > .templates-demo-button:focus-visible {
   outline: 2px solid #c5e91c;
   outline-offset: 3px;
 }
 
 /* Маленькие экраны */
 @media (max-width: 600px) {
-  .templates-page-content > .templates-demo-button {
+  .templates-header-actions > .templates-demo-button {
     margin-left: 0;
+  }
+}
+
+/* ====================================================
+   Единое расположение с Кампаниями и Сегментами
+   ==================================================== */
+.templates-page {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 0 40px;
+  color: #252525;
+}
+
+.templates-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.templates-page-header h1 {
+  margin: 0;
+  color: #252525;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.templates-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.templates-header-actions .templates-create-button {
+  margin: 0;
+}
+
+.templates-header-actions > .templates-demo-button {
+  margin-left: 0;
+}
+
+.templates-card {
+  width: 100%;
+  overflow: hidden;
+  background: #f6f5ee;
+  border: 1px solid #e1dfd5;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.045);
+}
+
+.templates-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 24px 28px 20px;
+}
+
+.templates-card-header h2 {
+  margin: 0;
+  color: #252525;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.templates-card-header .templates-archive-filter {
+  margin: 0;
+}
+
+.templates-table-scroll {
+  margin: 0 28px 28px;
+  overflow-x: auto;
+  border: 1px solid #ceccc2;
+  border-radius: 14px;
+}
+
+.templates-card .templates-table {
+  width: 100%;
+  min-width: 660px;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  background: #eeeeee;
+  color: #252525;
+}
+
+.templates-card .templates-table th {
+  background-color: #252525;
+  color: #ffffff;
+}
+
+.templates-card .templates-table td {
+  border-bottom-color: #d3d3d0;
+}
+
+.templates-card .templates-empty {
+  max-width: none;
+  margin: 0 28px 28px;
+  width: auto;
+  background: #ffffff;
+}
+
+.templates-card > p {
+  margin: 0 28px 28px;
+  color: #252525;
+}
+
+.templates-card .template-details {
+  margin: 0 28px 28px;
+  background: #ffffff;
+  border: 1px solid #e1dfd5;
+}
+
+.templates-page .template-form {
+  max-width: none;
+  margin: 0;
+  padding: 28px;
+  background: #f6f5ee;
+  border: 1px solid #e1dfd5;
+}
+
+@media (max-width: 768px) {
+  .templates-page-header h1 {
+    font-size: 34px;
+  }
+
+  .templates-card-header {
+    padding: 20px;
+  }
+
+  .templates-table-scroll,
+  .templates-card .template-details {
+    margin: 0 20px 20px;
+  }
+
+  .templates-card .templates-empty {
+    margin: 0 20px 20px;
+  }
+
+  .templates-page .template-form {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .templates-page-header h1 {
+    font-size: 30px;
   }
 }
