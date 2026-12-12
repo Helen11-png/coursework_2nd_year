@@ -10,6 +10,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.mailforge.backend.audit.AuditService;
 import com.mailforge.backend.common.ApiException;
 import com.mailforge.backend.delivery.DeliveryService;
 import com.mailforge.backend.template.CurrentUserProvider;
@@ -51,11 +52,14 @@ public class CampaignService {
     private final JdbcTemplate jdbc;
     private final CurrentUserProvider currentUser;
     private final DeliveryService delivery;
+    private final AuditService audit;
 
-    public CampaignService(JdbcTemplate jdbc, CurrentUserProvider currentUser, DeliveryService delivery) {
+    public CampaignService(JdbcTemplate jdbc, CurrentUserProvider currentUser, DeliveryService delivery,
+                           AuditService audit) {
         this.jdbc = jdbc;
         this.currentUser = currentUser;
         this.delivery = delivery;
+        this.audit = audit;
     }
 
     @Transactional(readOnly = true)
@@ -121,6 +125,8 @@ public class CampaignService {
                         + "status, created_by) VALUES (?, ?, ?, ?, ?, 'SCHEDULED', ?) RETURNING id",
                 Long.class, name, request.templateId(), versionId, request.segmentId(), scheduled, userId);
 
+        audit.record("CAMPAIGN_CREATED", "CAMPAIGN", campaignId,
+                Map.of("templateId", request.templateId(), "segmentId", request.segmentId()));
         return get(campaignId);
     }
 
@@ -132,6 +138,7 @@ public class CampaignService {
             throw ApiException.conflict("CAMPAIGN_NOT_SCHEDULED", "Кампания уже запущена или завершена");
         }
         delivery.start(id);
+        audit.record("CAMPAIGN_LAUNCHED", "CAMPAIGN", id, Map.of());
         return get(id);
     }
 
