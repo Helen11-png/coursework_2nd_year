@@ -1,0 +1,196 @@
+/* =========================================
+   ОТЧЁТ ПО КАМПАНИИ
+   ========================================= */
+
+.delivery-report {
+  margin: 0 28px 28px;
+  padding: 24px;
+
+  background: #ffffff;
+  border: 1px solid #d5d3c9;
+  border-radius: 14px;
+
+  color: #252525;
+}
+
+.delivery-report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.delivery-report-header h2 {
+  margin: 0;
+  color: #252525;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.delivery-report-header p {
+  margin: 6px 0 0;
+  color: #66665f;
+  font-size: 14px;
+}
+
+.delivery-report-id {
+  padding: 8px 12px;
+  background: #ecebe3;
+  border-radius: 9px;
+  color: #55554f;
+  font-size: 13px;
+}
+
+.delivery-report-message {
+  margin: 0;
+  padding: 18px 0;
+  color: #66665f;
+  font-size: 14px;
+}
+
+.delivery-report-error {
+  color: #a04438;
+  font-size: 14px;
+}
+
+.delivery-report-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 20px;
+  padding: 16px;
+
+  background: #f6f5ee;
+  border-radius: 11px;
+}
+
+.delivery-report-info strong {
+  font-size: 15px;
+}
+
+.delivery-report-info span {
+  color: #55554f;
+  font-size: 14px;
+}
+
+/* Четыре карточки с показателями */
+
+.delivery-report-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.delivery-report-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 19px 16px;
+
+  background: #f6f5ee;
+  border-radius: 12px;
+}
+
+.delivery-report-stat span {
+  color: #5e5e57;
+  font-size: 13px;
+}
+
+.delivery-report-stat strong {
+  color: #252525;
+  font-size: 27px;
+  font-weight: 600;
+}
+
+/* Дополнительная статистика */
+
+.delivery-report-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 12px;
+
+  margin-top: 24px;
+}
+
+.delivery-report-details p {
+  margin: 0;
+  color: #55554f;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.delivery-report-details strong {
+  color: #252525;
+}
+
+/* Нижняя часть отчёта */
+
+.delivery-report-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e4e3db;
+}
+
+.delivery-report-footer p {
+  margin: 0;
+  color: #66665f;
+  font-size: 13px;
+}
+
+.delivery-report-export {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 18px;
+
+  background: #c5e91c;
+  border-radius: 10px;
+
+  color: #252525;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.delivery-report-export:hover {
+  background: #d7f44d;
+  color: #252525;
+}
+
+.delivery-report-export:focus-visible {
+  outline: 2px solid #6f8500;
+  outline-offset: 3px;
+}
+
+/* Адаптивность */
+
+@media (max-width: 800px) {
+  .delivery-report-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .delivery-report {
+    margin: 0 16px 20px;
+    padding: 18px;
+  }
+
+  .delivery-report-details {
+    grid-template-columns: 1fr;
+  }
+}

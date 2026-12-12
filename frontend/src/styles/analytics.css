@@ -1,0 +1,435 @@
+/* =========================================
+   MAILFORGE — АНАЛИТИКА
+   ========================================= */
+
+.analytics-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 36px;
+  box-sizing: border-box;
+}
+
+/* Основной заголовок */
+
+.analytics-header {
+  margin-bottom: 24px;
+}
+
+.analytics-header h1 {
+  margin: 0;
+  color: #252525;
+  font-size: 40px;
+  font-weight: 600;
+}
+
+/* Общая статистика */
+
+.analytics-page .home-kpi {
+  margin: 0 0 24px;
+}
+
+/* =========================================
+   БЛОК ПОДРОБНОЙ АНАЛИТИКИ
+   ========================================= */
+
+.analytics-panel {
+  padding: 28px 32px;
+
+  background: #252525;
+  color: #f6f5ee;
+
+  border: 1px solid #383838;
+  border-radius: 22px;
+}
+
+/* Заголовок */
+
+.analytics-panel-heading h2 {
+  margin: 0;
+
+  color: #f6f5ee;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.analytics-panel-heading p {
+  margin: 8px 0 0;
+
+  color: #b6b5ac;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   ВЫБОР КАМПАНИИ
+   ========================================= */
+
+.analytics-controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  margin-top: 24px;
+}
+
+.analytics-field {
+  display: flex;
+  flex: 1 1 300px;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.analytics-field label {
+  color: #f6f5ee;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.analytics-field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+
+  background: #353535;
+  color: #f6f5ee;
+
+  border: 1px solid #555555;
+  border-radius: 10px;
+
+  font: inherit;
+  font-size: 14px;
+
+  cursor: pointer;
+}
+
+.analytics-field select option {
+  background: #353535;
+  color: #f6f5ee;
+}
+
+/* Кнопка обновления */
+
+.analytics-refresh {
+  min-height: 48px;
+  padding: 10px 20px;
+
+  background: transparent;
+  color: #f6f5ee;
+
+  border: 1px solid #77776f;
+  border-radius: 10px;
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.analytics-refresh:hover:not(:disabled) {
+  background: #c5e91c;
+  border-color: #c5e91c;
+  color: #252525;
+}
+
+.analytics-refresh:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   ПУСТОЕ СОСТОЯНИЕ
+   ========================================= */
+
+.analytics-empty {
+  margin-top: 24px;
+  padding: 35px 20px;
+
+  background: #353535;
+  border: 1px solid #454545;
+  border-radius: 14px;
+
+  text-align: center;
+}
+
+.analytics-empty h3 {
+  margin: 0 0 10px;
+
+  color: #f6f5ee;
+  font-size: 20px;
+}
+
+.analytics-empty p {
+  margin: 0;
+
+  color: #b6b5ac;
+  font-size: 14px;
+}
+
+/* Загрузка и ошибки */
+
+.analytics-message {
+  margin-top: 20px;
+  color: #b6b5ac;
+  font-size: 14px;
+}
+
+.analytics-error {
+  margin-top: 20px;
+  color: #ffb6a9;
+  font-size: 14px;
+}
+
+/* =========================================
+   ВСТРОЕННЫЙ ОТЧЁТ
+   ========================================= */
+
+.analytics-report {
+  margin-top: 26px;
+  padding-top: 24px;
+
+  border-top: 1px solid #484848;
+}
+
+/* Убираем старый белый контейнер */
+
+.analytics-page .delivery-report {
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+  color: #f6f5ee;
+
+  border: none;
+  border-radius: 0;
+}
+
+/* Заголовок отчёта */
+
+.analytics-page .delivery-report-header {
+  margin-bottom: 22px;
+}
+
+.analytics-page .delivery-report-header h2 {
+  color: #f6f5ee;
+  font-size: 22px;
+}
+
+.analytics-page .delivery-report-header p {
+  color: #b6b5ac;
+}
+
+.analytics-page .delivery-report-id {
+  background: #353535;
+  color: #c5e91c;
+
+  border: 1px solid #454545;
+}
+
+/* Название кампании и статус */
+
+.analytics-page .delivery-report-info {
+  background: #353535;
+  color: #f6f5ee;
+
+  border: 1px solid #454545;
+  border-radius: 12px;
+}
+
+.analytics-page .delivery-report-info strong {
+  color: #f6f5ee;
+}
+
+.analytics-page .delivery-report-info span {
+  color: #c5e91c;
+  font-weight: 500;
+}
+
+/* =========================================
+   КАРТОЧКИ ПОКАЗАТЕЛЕЙ
+   ========================================= */
+
+.analytics-page .delivery-report-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.analytics-page .delivery-report-stat {
+  min-width: 0;
+  min-height: 115px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+
+  padding: 20px;
+
+  background: #353535;
+  border: 1px solid #454545;
+  border-radius: 14px;
+
+  box-sizing: border-box;
+}
+
+.analytics-page .delivery-report-stat span {
+  color: #c6c6bd;
+  font-size: 14px;
+}
+
+.analytics-page .delivery-report-stat strong {
+  color: #c5e91c;
+
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* =========================================
+   ДОПОЛНИТЕЛЬНЫЕ ПОКАЗАТЕЛИ
+   ========================================= */
+
+.analytics-page .delivery-report-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  column-gap: 24px;
+  row-gap: 16px;
+
+  margin-top: 26px;
+  padding-top: 22px;
+
+  border-top: 1px solid #484848;
+}
+
+.analytics-page .delivery-report-details p {
+  margin: 0;
+
+  color: #bcbcb3;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.analytics-page .delivery-report-details strong {
+  color: #f6f5ee;
+  font-weight: 600;
+}
+
+/* =========================================
+   НИЖНЯЯ ЧАСТЬ И CSV
+   ========================================= */
+
+.analytics-page .delivery-report-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  margin-top: 26px;
+  padding-top: 22px;
+
+  border-top: 1px solid #484848;
+}
+
+.analytics-page .delivery-report-footer p {
+  color: #b6b5ac;
+  font-size: 13px;
+}
+
+/* Лаймовая кнопка скачивания */
+
+.analytics-page .delivery-report-export {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 20px;
+
+  background: #c5e91c;
+  color: #252525;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: background 0.2s;
+}
+
+.analytics-page .delivery-report-export:hover {
+  background: #d7f44d;
+  color: #252525;
+}
+
+/* Сообщения отчёта */
+
+.analytics-page .delivery-report-message {
+  color: #b6b5ac;
+}
+
+.analytics-page .delivery-report-error {
+  color: #ffb6a9;
+}
+
+/* =========================================
+   ДОСТУПНОСТЬ
+   ========================================= */
+
+.analytics-field select:focus-visible,
+.analytics-refresh:focus-visible,
+.analytics-page .delivery-report-export:focus-visible {
+  outline: 2px solid #c5e91c;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   АДАПТИВНОСТЬ
+   ========================================= */
+
+@media (max-width: 900px) {
+  .analytics-page .delivery-report-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .analytics-header h1 {
+    font-size: 32px;
+  }
+
+  .analytics-panel {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .analytics-panel-heading h2 {
+    font-size: 23px;
+  }
+
+  .analytics-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .analytics-field,
+  .analytics-refresh {
+    width: 100%;
+  }
+
+  .analytics-page .delivery-report-stats,
+  .analytics-page .delivery-report-details {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-page .delivery-report-stat {
+    min-height: 105px;
+  }
+}

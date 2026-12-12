@@ -1,0 +1,276 @@
+/* =========================================
+   СПИСОК КАМПАНИЙ MAILFORGE
+   ========================================= */
+
+/* Основная карточка */
+
+.campaigns-list-panel {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 26px;
+  padding: 24px 28px 28px;
+
+  background: #f6f5ee;
+  border: 1px solid #e1dfd5;
+  border-radius: 20px;
+
+  color: #252525;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.045);
+}
+
+/* Заголовок карточки */
+
+.campaigns-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.campaigns-list-header h2 {
+  margin: 0;
+  color: #252525;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.campaigns-list-header p {
+  margin: 6px 0 0;
+  color: #64645d;
+  font-size: 14px;
+}
+
+/* Кнопка обновления */
+
+.campaigns-list-refresh {
+  padding: 10px 16px;
+
+  background: #252525;
+  border: 1px solid #252525;
+  border-radius: 10px;
+
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+
+  cursor: pointer;
+}
+
+.campaigns-list-refresh:hover:not(:disabled) {
+  background: #444444;
+}
+
+.campaigns-list-refresh:focus-visible {
+  outline: 2px solid #8dac00;
+  outline-offset: 3px;
+}
+
+.campaigns-list-refresh:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Сообщения о загрузке и ошибках */
+
+.campaigns-list-message {
+  margin: 0;
+  padding: 24px 18px;
+
+  background: #ffffff;
+  border-radius: 12px;
+
+  color: #53534e;
+  font-size: 15px;
+}
+
+.campaigns-list-error {
+  color: #9c2a2a;
+}
+
+/* Контейнер таблицы */
+
+.campaigns-list-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+
+  background: #ffffff;
+  border: 1px solid #d5d3c9;
+  border-radius: 13px;
+}
+
+/* Таблица */
+
+.campaigns-list-table {
+  width: 100%;
+  min-width: 1020px;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  color: #252525;
+}
+
+/* Заголовки столбцов */
+
+.campaigns-list-table th {
+  padding: 16px 13px;
+
+  background: #252525;
+  color: #ffffff;
+
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Ячейки таблицы */
+
+.campaigns-list-table td {
+  padding: 15px 13px;
+
+  border-bottom: 1px solid #e4e3db;
+
+  font-size: 14px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.campaigns-list-table tbody tr:nth-child(even) {
+  background: #fafaf6;
+}
+
+.campaigns-list-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Название кампании */
+
+.campaigns-list-name {
+  min-width: 160px;
+  font-weight: 600;
+}
+
+/* Дата отправки */
+
+.campaigns-list-date {
+  white-space: nowrap;
+}
+
+/* Статусы кампаний */
+
+.campaigns-list-status {
+  display: inline-block;
+  padding: 6px 10px;
+
+  border-radius: 999px;
+
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Запланирована */
+
+.campaigns-list-status--scheduled {
+  background: #ece9da;
+  color: #6b581f;
+}
+
+/* Выполняется */
+
+.campaigns-list-status--processing {
+  background: #e2e8fa;
+  color: #34518e;
+}
+
+/* Завершена */
+
+.campaigns-list-status--finished {
+  background: #e0edc2;
+  color: #425f13;
+}
+
+/* Ошибка */
+
+.campaigns-list-status--failed {
+  background: #f5dfda;
+  color: #a04438;
+}
+
+/* Неизвестный статус */
+
+.campaigns-list-status--unknown {
+  background: #e9e9e9;
+  color: #4b4b4b;
+}
+
+/* Счётчики доставки */
+
+.campaigns-list-counts {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+/* Мобильные экраны */
+
+@media (max-width: 768px) {
+  .campaigns-list-panel {
+    padding: 20px 16px;
+  }
+
+  .campaigns-list-header h2 {
+    font-size: 21px;
+  }
+}
+
+/* Кнопка запуска кампании */
+
+.campaigns-list-launch-button {
+  padding: 10px 14px;
+  background: #c5e91c;
+  color: #252525;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.campaigns-list-launch-button:hover:not(:disabled) {
+  background: #d7f44d;
+}
+
+.campaigns-list-launch-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.campaigns-list-launch-button:focus-visible {
+  outline: 2px solid #6f8500;
+  outline-offset: 3px;
+}
+
+.campaigns-list-no-action {
+  color: #888888;
+}
+
+/* Сообщение об успешном запуске */
+
+.campaigns-list-launch-message {
+  margin: 0 0 16px;
+  padding: 14px 18px;
+  background: #e2edc3;
+  color: #354b12;
+  border-radius: 12px;
+  font-size: 14px;
+}
