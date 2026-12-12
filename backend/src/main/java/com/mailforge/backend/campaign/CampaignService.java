@@ -67,6 +67,20 @@ public class CampaignService {
         return jdbc.query(SELECT_SQL + "ORDER BY c.id DESC", MAPPER);
     }
 
+    /** Предпросмотр: HTML из снимка шаблона (template_versions), который закреплён за кампанией. */
+    @Transactional(readOnly = true)
+    public CampaignPreview preview(long id) {
+        List<CampaignPreview> found = jdbc.query(
+                "SELECT c.id, v.version_no, v.html_body FROM campaigns c "
+                        + "JOIN template_versions v ON v.id = c.template_version_id WHERE c.id = ?",
+                (rs, i) -> new CampaignPreview(rs.getLong("id"), rs.getInt("version_no"), rs.getString("html_body")),
+                id);
+        if (found.isEmpty()) {
+            throw ApiException.notFound("Кампания");
+        }
+        return found.get(0);
+    }
+
     @Transactional(readOnly = true)
     public CampaignResponse get(long id) {
         List<CampaignResponse> found = jdbc.query(SELECT_SQL + "WHERE c.id = ?", MAPPER, id);

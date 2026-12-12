@@ -33,6 +33,11 @@ public class CampaignController {
         return service.get(id);
     }
 
+    @GetMapping("/{id}/preview")
+    public CampaignPreview preview(@PathVariable Long id) {
+        return service.preview(id);
+    }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public CampaignResponse create(@Valid @RequestBody CampaignRequest request) {

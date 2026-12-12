@@ -154,6 +154,19 @@ class CampaignFlowTest {
     }
 
     @Test
+    void previewShowsFrozenSnapshotEvenAfterTemplateIsEdited() throws Exception {
+        Long campaignId = createCampaign();
+        jdbc.update("UPDATE templates SET html_body = '<p>Изменено после</p>' WHERE id = ?", templateId);
+
+        mockMvc.perform(get("/api/campaigns/{id}/preview", campaignId).with(as("ANALYST")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.templateVersionNo").value(1))
+                .andExpect(jsonPath("$.htmlBody").value("<p>Привет</p>"));
+        mockMvc.perform(get("/api/campaigns/{id}/preview", 999999).with(as("ANALYST")))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     void secondLaunchIsRejectedAndDoesNotDuplicate() throws Exception {
         Long campaignId = createCampaign();
         mockMvc.perform(post("/api/campaigns/{id}/launch", campaignId).with(as("ADMIN")))
