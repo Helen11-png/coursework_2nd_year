@@ -1,8 +1,25 @@
+import { useContext } from "react";
 import { Link } from "react-router";
+
+import { CurrentUserContext } from "../context/CurrentUserContext.js";
 
 import "../styles/home.css";
 
 function HomePage() {
+  // Получаем текущего пользователя из Context
+  const user = useContext(CurrentUserContext);
+
+  // Создавать шаблоны могут администратор и маркетолог
+  const canManageTemplates =
+    user?.role === "ADMIN" || user?.role === "MARKETER";
+
+  // Настраиваем кнопку в зависимости от роли
+  const buttonPath = canManageTemplates ? "/templates" : "/analytics";
+
+  const buttonText = canManageTemplates
+    ? "Перейти к шаблонам"
+    : "Перейти к аналитике";
+
   return (
     <main className="home-dashboard">
       <section className="home-hero">
@@ -14,17 +31,27 @@ function HomePage() {
             <span> хочется открывать.</span>
           </h1>
 
-          <p>
-            Создавайте красивые HTML-письма, управляйте клиентами и готовьте
-            рассылки в одном пространстве.
-          </p>
+          {/* Описание зависит от роли пользователя */}
+          {canManageTemplates ? (
+            <p>
+              Создавайте красивые HTML-письма, управляйте клиентами и готовьте
+              рассылки в одном пространстве.
+            </p>
+          ) : (
+            <p>
+              Анализируйте результаты рассылок, отслеживайте доставку писем и
+              оценивайте эффективность кампаний.
+            </p>
+          )}
 
-          <Link to="/templates" className="home-hero-button">
-            Перейти к шаблонам
+          {/* Кнопка ведёт в разрешённый раздел */}
+          <Link to={buttonPath} className="home-hero-button">
+            {buttonText}
             <span aria-hidden="true">↗</span>
           </Link>
         </div>
 
+        {/* Пример HTML-письма */}
         <div className="home-preview-card">
           <div className="home-letter-caption">
             <span>ПРИМЕР ПИСЬМА</span>

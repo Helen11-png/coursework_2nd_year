@@ -3,6 +3,7 @@ import { Navigate } from "react-router";
 
 import { getCurrentUser } from "../api/authApi.js";
 import AppLayout from "./AppLayout.jsx";
+import { CurrentUserContext } from "../context/CurrentUserContext.js";
 
 function ProtectedLayout() {
   const [user, setUser] = useState(null);
@@ -48,7 +49,13 @@ function ProtectedLayout() {
     return <Navigate to="/login" replace />;
   }
 
-  return <AppLayout user={user} />;
+  // Делаем данные пользователя доступными
+  // всем вложенным страницам приложения.
+  return (
+    <CurrentUserContext.Provider value={user}>
+      <AppLayout user={user} />
+    </CurrentUserContext.Provider>
+  );
 }
 
 export default ProtectedLayout;
