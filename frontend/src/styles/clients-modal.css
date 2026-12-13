@@ -1,0 +1,109 @@
+/* Модальное окно добавления и редактирования клиентов */
+.clients-dialog {
+  width: min(570px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 40px);
+  padding: 0;
+  margin: auto;
+  overflow-y: auto;
+  background: #f6f5ee;
+  color: #252525;
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+}
+
+.clients-dialog::backdrop {
+  background: rgba(15, 15, 15, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.clients-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 26px;
+  background: #252525;
+  color: #f6f5ee;
+}
+
+.clients-dialog-header h2 {
+  margin: 0;
+  color: #f6f5ee;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.clients-dialog-close {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  padding: 0;
+  background: transparent;
+  color: #f6f5ee;
+  border: 1px solid #777;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.clients-dialog-close:hover:not(:disabled) {
+  background: #444;
+}
+
+.clients-dialog .clients-dialog-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 13px;
+  margin: 0;
+  padding: 26px;
+  background: #f6f5ee;
+  border-radius: 0;
+}
+
+.clients-dialog-form > label {
+  color: #252525;
+}
+
+.clients-dialog-form input[type="email"],
+.clients-dialog-form input[type="text"] {
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.clients-dialog-form .clients-consent-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 7px 0;
+  font-weight: 400;
+}
+
+.clients-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.clients-dialog-actions button:disabled,
+.clients-dialog-close:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.clients-dialog button:focus-visible {
+  outline: 2px solid #91b509;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .clients-dialog-header,
+  .clients-dialog .clients-dialog-form {
+    padding: 18px;
+  }
+}

@@ -1,16 +1,16 @@
 import { apiRequest } from "./apiClient.js";
 
-// Получить все созданные кампании
+// Получить все кампании
 export function getCampaigns() {
   return apiRequest("/campaigns");
 }
 
-// Получить одну кампанию по ID
+// Получить одну кампанию
 export function getCampaign(id) {
   return apiRequest(`/campaigns/${id}`);
 }
 
-// Создать новую кампанию
+// Создать кампанию
 export function createCampaign(data) {
   return apiRequest("/campaigns", {
     method: "POST",
@@ -18,9 +18,12 @@ export function createCampaign(data) {
   });
 }
 
-// Запустить запланированную кампанию немедленно
 export function launchCampaign(id) {
   return apiRequest(`/campaigns/${id}/launch`, {
     method: "POST",
   });
+}
+
+export function getCampaignPreview(id) {
+  return apiRequest(`/campaigns/${id}/preview`);
 }
