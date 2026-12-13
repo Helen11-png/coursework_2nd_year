@@ -1,0 +1,46 @@
+meta {
+  name: Import dry run
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/api/clients/import?dryRun=true
+  body: json
+  auth: none
+}
+
+params:query {
+  dryRun: true
+}
+
+body:json {
+  {
+    "source": "1C",
+    "requestId": "{{importRequestId}}",
+    "clients": [
+      {"email": " Import-{{importStamp}}@Example.com ", "full_name": "Импорт Брунов", "consent": true, "consent_date": "2026-04-10", "segments": ["Bruno import", " bruno IMPORT "]},
+      {"email": "import-{{importStamp}}@example.com", "full_name": "Повтор", "consent": true, "consent_date": null, "segments": []},
+      {"email": "bad-email", "full_name": null, "consent": false, "consent_date": null, "segments": []}
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.dryRun: eq true
+  res.body.importBatchId: isNull
+  res.body.acceptedRows: eq 1
+  res.body.rejectedRows: eq 2
+}
+
+script:pre-request {
+  const stamp = Date.now();
+  bru.setVar("importStamp", stamp);
+  bru.setVar("importRequestId", "bruno-" + stamp);
+}
+
+docs {
+  Проверка импорта без сохранения, как кнопка «Проверить в MailForge» в 1С. Вторая строка отклоняется как дубль первой (EMAIL_DUPLICATE_IN_REQUEST), третья как EMAIL_INVALID.
+  dryRun не занимает requestId: следующий запрос Import отправляет тот же requestId и сохраняет данные.
+}

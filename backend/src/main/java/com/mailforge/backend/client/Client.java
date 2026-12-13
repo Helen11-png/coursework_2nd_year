@@ -27,6 +27,10 @@ public class Client {
     @Column(nullable = false)
     private boolean archived = false;
 
+    /** Пакет импорта, которым клиент попал в систему (null, если создан вручную). */
+    @Column(name = "import_batch_id", updatable = false)
+    private Long importBatchId;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -53,5 +57,7 @@ public class Client {
     public void setConsentAt(Instant consentAt) { this.consentAt = consentAt; }
     public boolean isArchived() { return archived; }
     public void setArchived(boolean archived) { this.archived = archived; }
+    public Long getImportBatchId() { return importBatchId; }
+    public void setImportBatchId(Long importBatchId) { this.importBatchId = importBatchId; }
     public Instant getCreatedAt() { return createdAt; }
 }

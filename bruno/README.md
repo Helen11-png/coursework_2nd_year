@@ -30,7 +30,7 @@
 |---|---|---|
 | auth | Login | 200, роль ADMIN |
 | auth | Me | 200 (после выхода 401) |
-| auth | Logout | 204 |
+| z-logout | Logout | 204 |
 | templates | Create | 201, id шаблона запоминается в `templateId` |
 | templates | List | 200, шаблоны без `htmlBody`, архивные скрыты |
 | templates | List with archived | 200, включая архивные |
@@ -55,6 +55,8 @@
 | clients | Create invalid email (400) | 400 `VALIDATION_ERROR` |
 | clients | List invalid size (400) | 400 `INVALID_PARAMETER` |
 | clients | Get not found (404) | 404 `NOT_FOUND` |
+| clients | Import dry run | 200, `dryRun: true`, 1 принят, 2 отклонены, в базе ничего не меняется |
+| clients | Import | 200, тот же отчёт с `importBatchId`; повтор с тем же `requestId` возвращает его без изменений |
 | segments | Create | 201, id запоминается в `segmentId` |
 | segments | List | 200, массив без пагинации |
 | segments | Get | 200 |

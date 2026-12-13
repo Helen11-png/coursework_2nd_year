@@ -1,5 +1,7 @@
 package com.mailforge.backend.client;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.domain.Page;
@@ -11,6 +13,10 @@ import org.springframework.data.repository.query.Param;
 public interface ClientRepository extends JpaRepository<Client, Long> {
 
     Optional<Client> findByEmailIgnoreCase(String email);
+
+    /** Клиенты (в том числе архивные) с любым из email. Email на входе уже в нижнем регистре. */
+    @Query("select c from Client c where lower(c.email) in :emails")
+    List<Client> findAllByEmailIn(@Param("emails") Collection<String> emails);
 
     /** Поиск по части email или имени (pattern вида %текст%, в нижнем регистре). */
     @Query("""
