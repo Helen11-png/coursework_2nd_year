@@ -1,10 +1,12 @@
 package com.mailforge.backend.template;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.mailforge.backend.audit.AuditService;
 import com.mailforge.backend.common.ApiException;
 
 @Service
@@ -12,10 +14,12 @@ public class TemplateService {
 
     private final TemplateRepository templates;
     private final CurrentUserProvider currentUser;
+    private final AuditService audit;
 
-    public TemplateService(TemplateRepository templates, CurrentUserProvider currentUser) {
+    public TemplateService(TemplateRepository templates, CurrentUserProvider currentUser, AuditService audit) {
         this.templates = templates;
         this.currentUser = currentUser;
+        this.audit = audit;
     }
 
     @Transactional(readOnly = true)
@@ -35,7 +39,9 @@ public class TemplateService {
     public TemplateDetails create(TemplateRequest request) {
         Template template = new Template(request.name().strip(), request.htmlBody(),
                 currentUser.currentUserId());
-        return TemplateDetails.from(templates.save(template));
+        Template saved = templates.save(template);
+        audit.record("TEMPLATE_CREATED", "TEMPLATE", saved.getId(), Map.of("name", saved.getName()));
+        return TemplateDetails.from(saved);
     }
 
     @Transactional
@@ -46,21 +52,33 @@ public class TemplateService {
         }
         template.setName(request.name().strip());
         template.setHtmlBody(request.htmlBody());
-        return TemplateDetails.from(templates.saveAndFlush(template));
+        Template saved = templates.saveAndFlush(template);
+        audit.record("TEMPLATE_UPDATED", "TEMPLATE", saved.getId(), Map.of("name", saved.getName()));
+        return TemplateDetails.from(saved);
     }
 
     @Transactional
     public TemplateDetails archive(Long id) {
         Template template = find(id);
+        boolean changed = !template.isArchived();
         template.setArchived(true);
-        return TemplateDetails.from(templates.saveAndFlush(template));
+        Template saved = templates.saveAndFlush(template);
+        if (changed) {
+            audit.record("TEMPLATE_ARCHIVED", "TEMPLATE", saved.getId(), Map.of("name", saved.getName()));
+        }
+        return TemplateDetails.from(saved);
     }
 
     @Transactional
     public TemplateDetails restore(Long id) {
         Template template = find(id);
+        boolean changed = template.isArchived();
         template.setArchived(false);
-        return TemplateDetails.from(templates.saveAndFlush(template));
+        Template saved = templates.saveAndFlush(template);
+        if (changed) {
+            audit.record("TEMPLATE_RESTORED", "TEMPLATE", saved.getId(), Map.of("name", saved.getName()));
+        }
+        return TemplateDetails.from(saved);
     }
 
     private Template find(Long id) {

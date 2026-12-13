@@ -1,8 +1,8 @@
-
 package com.mailforge.backend.client;
 
 import java.time.Instant;
 import java.util.Locale;
+import java.util.Map;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Pageable;
@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.jpa.domain.JpaSort;
 
+import com.mailforge.backend.audit.AuditService;
 import com.mailforge.backend.common.ApiException;
 import com.mailforge.backend.common.PageResponse;
 
@@ -18,9 +19,11 @@ import com.mailforge.backend.common.PageResponse;
 public class ClientService {
 
     private final ClientRepository clients;
+    private final AuditService audit;
 
-    public ClientService(ClientRepository clients) {
+    public ClientService(ClientRepository clients, AuditService audit) {
         this.clients = clients;
+        this.audit = audit;
     }
 
     @Transactional(readOnly = true)
@@ -29,10 +32,10 @@ public class ClientService {
                 page,
                 size,
                 JpaSort.unsafe(
-                        "FUNCTION('split_part', fullName, ' ', 2)"
-                )
-                .and(Sort.by("fullName"))
-                .and(Sort.by("id"))
+                                "FUNCTION('split_part', fullName, ' ', 2)"
+                        )
+                        .and(Sort.by("fullName"))
+                        .and(Sort.by("id"))
         );
 
 
@@ -61,7 +64,9 @@ public class ClientService {
                 consentAt
         );
 
-        return save(client);
+        ClientResponse created = save(client);
+        audit.record("CLIENT_CREATED", "CLIENT", created.id(), Map.of("consentFlag", created.consentFlag()));
+        return created;
     }
 
     @Transactional
@@ -82,23 +87,35 @@ public class ClientService {
 
         applyConsent(client, request.consentFlag());
 
-        return save(client);
+        ClientResponse updated = save(client);
+        audit.record("CLIENT_UPDATED", "CLIENT", updated.id(), Map.of("consentFlag", updated.consentFlag()));
+        return updated;
     }
 
     @Transactional
     public ClientResponse archive(Long id) {
         Client client = find(id);
+        boolean changed = !client.isArchived();
         client.setArchived(true);
 
-        return ClientResponse.from(clients.saveAndFlush(client));
+        ClientResponse response = ClientResponse.from(clients.saveAndFlush(client));
+        if (changed) {
+            audit.record("CLIENT_ARCHIVED", "CLIENT", id, Map.of());
+        }
+        return response;
     }
 
     @Transactional
     public ClientResponse restore(Long id) {
         Client client = find(id);
+        boolean changed = client.isArchived();
         client.setArchived(false);
 
-        return ClientResponse.from(clients.saveAndFlush(client));
+        ClientResponse response = ClientResponse.from(clients.saveAndFlush(client));
+        if (changed) {
+            audit.record("CLIENT_RESTORED", "CLIENT", id, Map.of());
+        }
+        return response;
     }
 
     /** Дату согласия ставим только при переходе false -> true, при отзыве очищаем. */
