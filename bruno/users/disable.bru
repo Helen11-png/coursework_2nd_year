@@ -1,0 +1,20 @@
+meta {
+  name: Disable
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/users/{{userId}}/disable
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.active: eq false
+}
+
+docs {
+  Отключение пользователя: войти он больше не сможет. Повторный вызов тоже даёт 200. Отключить последнего активного администратора нельзя (409 LAST_ADMIN).
+}

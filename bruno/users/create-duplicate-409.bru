@@ -1,0 +1,33 @@
+meta {
+  name: Create duplicate (409)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{userEmailUpper}}",
+    "password": "Passw0rd!",
+    "fullName": "Duplicate",
+    "role": "MARKETER"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.code: eq EMAIL_TAKEN
+}
+
+script:pre-request {
+  bru.setVar("userEmailUpper", String(bru.getVar("userEmail")).toUpperCase());
+}
+
+docs {
+  Пример ошибки: такой email уже есть (сравнение без учёта регистра). 409 EMAIL_TAKEN.
+}

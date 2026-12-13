@@ -1,0 +1,20 @@
+meta {
+  name: Enable
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/users/{{userId}}/enable
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.active: eq true
+}
+
+docs {
+  Возврат отключённого пользователя. Повторный вызов тоже даёт 200.
+}
