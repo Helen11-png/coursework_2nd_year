@@ -1,0 +1,42 @@
+meta {
+  name: Import
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/api/clients/import
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "source": "1C",
+    "requestId": "{{importRequestId}}",
+    "clients": [
+      {"email": " Import-{{importStamp}}@Example.com ", "full_name": "Импорт Брунов", "consent": true, "consent_date": "2026-04-10", "segments": ["Bruno import", " bruno IMPORT "]},
+      {"email": "import-{{importStamp}}@example.com", "full_name": "Повтор", "consent": true, "consent_date": null, "segments": []},
+      {"email": "bad-email", "full_name": null, "consent": false, "consent_date": null, "segments": []}
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.dryRun: eq false
+  res.body.importBatchId: isNumber
+  res.body.acceptedRows: eq 1
+  res.body.rejectedRows: eq 2
+}
+
+script:post-response {
+  if (res.status === 200) {
+    bru.setVar("importBatchId", res.body.importBatchId);
+  }
+}
+
+docs {
+  Импорт с сохранением, как кнопка «Отправить в MailForge» в 1С. Выполнять после Import dry run (берёт оттуда requestId и email).
+  Повторный запуск этого запроса без dry run вернёт тот же отчёт с тем же importBatchId и ничего не создаст.
+}
