@@ -3,6 +3,7 @@ package com.mailforge.backend.segment;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -12,6 +13,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.mailforge.backend.audit.AuditService;
 import com.mailforge.backend.client.Client;
 import com.mailforge.backend.client.ClientRepository;
 import com.mailforge.backend.client.ClientResponse;
@@ -27,11 +29,14 @@ public class SegmentService {
     private final SegmentRepository segments;
     private final ClientRepository clients;
     private final CurrentUserProvider currentUser;
+    private final AuditService audit;
 
-    public SegmentService(SegmentRepository segments, ClientRepository clients, CurrentUserProvider currentUser) {
+    public SegmentService(SegmentRepository segments, ClientRepository clients,
+                          CurrentUserProvider currentUser, AuditService audit) {
         this.segments = segments;
         this.clients = clients;
         this.currentUser = currentUser;
+        this.audit = audit;
     }
 
     @Transactional(readOnly = true)
@@ -47,7 +52,9 @@ public class SegmentService {
     @Transactional
     public SegmentResponse create(SegmentRequest request) {
         Segment segment = new Segment(request.name(), request.description(), currentUser.currentUserId());
-        return SegmentResponse.from(segments.saveAndFlush(segment));
+        SegmentResponse created = SegmentResponse.from(segments.saveAndFlush(segment));
+        audit.record("SEGMENT_CREATED", "SEGMENT", created.id(), Map.of("name", created.name()));
+        return created;
     }
 
     @Transactional
@@ -55,7 +62,9 @@ public class SegmentService {
         Segment segment = find(id);
         segment.setName(request.name());
         segment.setDescription(request.description());
-        return SegmentResponse.from(segments.saveAndFlush(segment));
+        SegmentResponse updated = SegmentResponse.from(segments.saveAndFlush(segment));
+        audit.record("SEGMENT_UPDATED", "SEGMENT", updated.id(), Map.of("name", updated.name()));
+        return updated;
     }
 
     @Transactional
@@ -64,12 +73,14 @@ public class SegmentService {
         if (segments.isUsedByCampaign(id)) {
             throw inUse();
         }
+        String name = segment.getName();
         try {
             segments.delete(segment);   // связи в segment_clients удаляются вместе с сегментом
             segments.flush();
         } catch (DataIntegrityViolationException e) {
             throw inUse();              // кампания могла появиться между проверкой и удалением
         }
+        audit.record("SEGMENT_DELETED", "SEGMENT", id, Map.of("name", name));
     }
 
     @Transactional(readOnly = true)
@@ -97,6 +108,7 @@ public class SegmentService {
         segment.getClients().retainAll(newMembers);   // убираем тех, кого в новом списке нет
         segment.getClients().addAll(newMembers);      // добавляем новых
         segments.flush();
+        audit.record("SEGMENT_MEMBERS_REPLACED", "SEGMENT", id, Map.of("count", newMembers.size()));
     }
 
     private String describe(List<Long> invalid) {
