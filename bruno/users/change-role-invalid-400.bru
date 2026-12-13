@@ -1,0 +1,30 @@
+meta {
+  name: Change role invalid (400)
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{baseUrl}}/api/users/{{userId}}/role
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "role": "BOSS"
+  }
+}
+
+vars:pre-request {
+  userId: 1
+}
+
+assert {
+  res.status: eq 400
+  res.body.code: eq INVALID_ROLE
+}
+
+docs {
+  Пример ошибки: неизвестная роль. 400 INVALID_ROLE.
+}

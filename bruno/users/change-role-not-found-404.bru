@@ -1,0 +1,26 @@
+meta {
+  name: Change role not found (404)
+  type: http
+  seq: 9
+}
+
+put {
+  url: {{baseUrl}}/api/users/999999/role
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "role": "ANALYST"
+  }
+}
+
+assert {
+  res.status: eq 404
+  res.body.code: eq NOT_FOUND
+}
+
+docs {
+  Пример ошибки: пользователя с таким id нет. 404 NOT_FOUND.
+}

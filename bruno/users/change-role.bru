@@ -1,0 +1,26 @@
+meta {
+  name: Change role
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/api/users/{{userId}}/role
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "role": "ANALYST"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.role: eq ANALYST
+}
+
+docs {
+  Назначение роли (MARKETER, ANALYST, ADMIN). Результат сохраняется, в журнал аудита пишется USER_ROLE_CHANGED с прежней и новой ролью. Та же роль повторно: 200 без записи в аудит. Снять роль ADMIN с последнего активного администратора нельзя (409 LAST_ADMIN).
+}

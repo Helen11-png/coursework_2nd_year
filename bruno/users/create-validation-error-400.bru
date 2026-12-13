@@ -1,0 +1,29 @@
+meta {
+  name: Create validation error (400)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "a@b",
+    "password": "short",
+    "fullName": "",
+    "role": "BOSS"
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.code: eq VALIDATION_ERROR
+}
+
+docs {
+  Пример ошибки: неверный email, короткий пароль, пустое имя, неизвестная роль. 400 VALIDATION_ERROR, подробности по полям в fields.
+}

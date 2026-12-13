@@ -21,6 +21,7 @@
 2. `templates`: сначала `Create`, потом остальные.
 3. `clients`: сначала `Create`, потом остальные. Папка завершается активным клиентом, он нужен для сегментов.
 4. `segments`: выполнять **после** `clients` (запрос `Replace members` использует `clientId`). Внутри папки сначала `Create`, `Delete` ближе к концу.
+5. `users`: войти нужно под `ADMIN`; сначала `Create`, потом остальные.
 
 Каждый запуск создаёт новых клиентов (email уникальный, с меткой времени) и новые шаблоны/сегменты, прежние не мешают.
 
@@ -30,7 +31,6 @@
 |---|---|---|
 | auth | Login | 200, роль ADMIN |
 | auth | Me | 200 (после выхода 401) |
-| z-logout | Logout | 204 |
 | templates | Create | 201, id шаблона запоминается в `templateId` |
 | templates | List | 200, шаблоны без `htmlBody`, архивные скрыты |
 | templates | List with archived | 200, включая архивные |
@@ -68,6 +68,16 @@
 | segments | Members not found (404) | 404 `NOT_FOUND` |
 | segments | Delete | 204, связи с клиентами удалены, клиенты остались |
 | segments | Get deleted (404) | 404 `NOT_FOUND` |
+| users | List | 200, пользователи без паролей (только ADMIN) |
+| users | Create | 201, email в нижнем регистре, id и email запоминаются |
+| users | Change role | 200, роль сохранена, в аудите `USER_ROLE_CHANGED` |
+| users | Disable | 200, `active: false` |
+| users | Enable | 200, `active: true` |
+| users | Create duplicate (409) | 409 `USER_EXISTS` |
+| users | Create validation error (400) | 400 `VALIDATION_ERROR` |
+| users | Change role invalid (400) | 400 `VALIDATION_ERROR` |
+| users | Change role not found (404) | 404 `NOT_FOUND` |
+| z-logout | Logout | 204 |
 
 В каждом запросе есть проверки (вкладка **Assert**): после отправки Bruno показывает, прошли они или нет.
 Формат ошибок и пагинации описан в `docs/api-errors.md`, вход в систему в `docs/auth.md`.
