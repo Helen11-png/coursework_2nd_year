@@ -1,0 +1,26 @@
+meta {
+  name: Import audit
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/api/audit?entityType=IMPORT_BATCH&size=5
+  body: none
+  auth: none
+}
+
+params:query {
+  entityType: IMPORT_BATCH
+  size: 5
+}
+
+assert {
+  res.status: eq 200
+  res.body.totalElements: gte 1
+  res.body.items[0].action: eq CLIENTS_IMPORTED
+}
+
+docs {
+  Журнал аудита (только ADMIN): последние записи об импорте. Выполнять после Import. В details лежат source, total, accepted, rejected.
+}
