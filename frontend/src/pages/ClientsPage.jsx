@@ -355,7 +355,7 @@ function ClientsPage() {
 
         {!error && result !== null && (
           <>
-            <div className="clients-table-wrapper">
+            <div className="clients-table-wrapper table-responsive">
               <table className="clients-table">
                 <thead>
                   <tr>
@@ -418,7 +418,7 @@ function ClientsPage() {
             </div>
 
             {totalPages > 1 && (
-              <div className="clients-pagination">
+              <div className="clients-pagination d-flex">
                 <button
                   type="button"
                   disabled={page === 0}
