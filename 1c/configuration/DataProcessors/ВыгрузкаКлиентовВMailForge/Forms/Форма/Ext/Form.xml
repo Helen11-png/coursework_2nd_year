@@ -3,6 +3,7 @@
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
 	</Events>
 	<ChildItems>
 		<InputField name="Группа" id="1">
@@ -10,24 +11,35 @@
 			<ContextMenu name="ГруппаКонтекстноеМеню" id="2"/>
 			<ExtendedTooltip name="ГруппаРасширеннаяПодсказка" id="3"/>
 		</InputField>
-		<InputField name="АдресСервиса" id="20">
-			<DataPath>АдресСервиса</DataPath>
-			<ContextMenu name="АдресСервисаКонтекстноеМеню" id="21"/>
-			<ExtendedTooltip name="АдресСервисаРасширеннаяПодсказка" id="22"/>
+		<InputField name="Подключение" id="60">
+			<DataPath>Подключение</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="ПодключениеКонтекстноеМеню" id="61"/>
+			<ExtendedTooltip name="ПодключениеРасширеннаяПодсказка" id="62"/>
 		</InputField>
-		<InputField name="Токен" id="23">
-			<DataPath>Токен</DataPath>
-			<ContextMenu name="ТокенКонтекстноеМеню" id="24"/>
-			<ExtendedTooltip name="ТокенРасширеннаяПодсказка" id="25"/>
-		</InputField>
+		<Button name="НастройкиПодключенияКнопка" id="63">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.НастройкиПодключения</CommandName>
+			<TextColor>style:MailForgeТекст</TextColor>
+			<BackColor>style:MailForgeФон</BackColor>
+			<BorderColor>style:MailForgeРамка</BorderColor>
+			<ExtendedTooltip name="НастройкиПодключенияКнопкаРасширеннаяПодсказка" id="64"/>
+		</Button>
 		<Button name="ПроверитьКнопка" id="26">
 			<Type>UsualButton</Type>
 			<CommandName>Form.Command.Проверить</CommandName>
+			<TextColor>style:MailForgeТекстНаТёмном</TextColor>
+			<BackColor>style:MailForgeТёмный</BackColor>
+			<BorderColor>style:MailForgeТёмный</BorderColor>
 			<ExtendedTooltip name="ПроверитьКнопкаРасширеннаяПодсказка" id="27"/>
 		</Button>
 		<Button name="ОтправитьКнопка" id="28">
 			<Type>UsualButton</Type>
+			<DefaultButton>true</DefaultButton>
 			<CommandName>Form.Command.Отправить</CommandName>
+			<TextColor>style:MailForgeТекстНаТёмном</TextColor>
+			<BackColor>style:MailForgeТёмный</BackColor>
+			<BorderColor>style:MailForgeТёмный</BorderColor>
 			<ExtendedTooltip name="ОтправитьКнопкаРасширеннаяПодсказка" id="29"/>
 		</Button>
 		<InputField name="Каталог" id="4">
@@ -58,11 +70,17 @@
 		<Button name="ВыгрузитьКнопка" id="16">
 			<Type>UsualButton</Type>
 			<CommandName>Form.Command.Выгрузить</CommandName>
+			<TextColor>style:MailForgeТекстНаТёмном</TextColor>
+			<BackColor>style:MailForgeТёмный</BackColor>
+			<BorderColor>style:MailForgeТёмный</BorderColor>
 			<ExtendedTooltip name="ВыгрузитьКнопкаРасширеннаяПодсказка" id="17"/>
 		</Button>
 		<Button name="ЗаполнитьТестовымиДаннымиКнопка" id="18">
 			<Type>UsualButton</Type>
 			<CommandName>Form.Command.ЗаполнитьТестовымиДанными</CommandName>
+			<TextColor>style:MailForgeТекст</TextColor>
+			<BackColor>style:MailForgeФон</BackColor>
+			<BorderColor>style:MailForgeРамка</BorderColor>
 			<ExtendedTooltip name="ЗаполнитьТестовымиДаннымиКнопкаРасширеннаяПодсказка" id="19"/>
 		</Button>
 	</ChildItems>
@@ -136,32 +154,17 @@
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="АдресСервиса" id="7">
+		<Attribute name="Подключение" id="30">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Адрес MailForge (API)</v8:content>
+					<v8:content>Подключение к MailForge</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
 				<v8:StringQualifiers>
-					<v8:Length>200</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Attribute>
-		<Attribute name="Токен" id="8">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Токен доступа (если нужен)</v8:content>
-				</v8:item>
-			</Title>
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>200</v8:Length>
+					<v8:Length>0</v8:Length>
 					<v8:AllowedLength>Variable</v8:AllowedLength>
 				</v8:StringQualifiers>
 			</Type>
@@ -203,6 +206,15 @@
 				</v8:item>
 			</Title>
 			<Action>Отправить</Action>
+		</Command>
+		<Command name="НастройкиПодключения" id="30">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки подключения…</v8:content>
+				</v8:item>
+			</Title>
+			<Action>НастройкиПодключения</Action>
 		</Command>
 	</Commands>
 </Form>

@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Style xmlns="http://v8.1c.ru/8.3/xcf/extrnprops" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.11">
+	<Item name="FormBackColor">
+		<Color>#FFFFFF</Color>
+	</Item>
+	<Item name="FormTextColor">
+		<Color>#252525</Color>
+	</Item>
+	<Item name="ButtonBackColor">
+		<Color>#383838</Color>
+	</Item>
+	<Item name="ButtonTextColor">
+		<Color>#FFFFFF</Color>
+	</Item>
+	<Item name="ButtonBorderColor">
+		<Color>#383838</Color>
+	</Item>
+	<Item name="FieldBackColor">
+		<Color>#FFFFFF</Color>
+	</Item>
+	<Item name="FieldTextColor">
+		<Color>#252525</Color>
+	</Item>
+	<Item name="FieldSelectionBackColor">
+		<Color>#C5E91C</Color>
+	</Item>
+	<Item name="FieldSelectedTextColor">
+		<Color>#252525</Color>
+	</Item>
+	<Item name="FieldAlternativeBackColor">
+		<Color>#F6F5EE</Color>
+	</Item>
+	<Item name="ToolTipBackColor">
+		<Color>#F6F5EE</Color>
+	</Item>
+	<Item name="ToolTipTextColor">
+		<Color>#252525</Color>
+	</Item>
+	<Item name="SpecialTextColor">
+		<Color>#555555</Color>
+	</Item>
+	<Item name="NegativeTextColor">
+		<Color>#B4232E</Color>
+	</Item>
+	<Item name="BorderColor">
+		<Color>#CCCCCC</Color>
+	</Item>
+	<Item name="TableHeaderBackColor">
+		<Color>#F6F5EE</Color>
+	</Item>
+	<Item name="TableHeaderTextColor">
+		<Color>#383838</Color>
+	</Item>
+	<Item name="TableFooterBackColor">
+		<Color>#F6F5EE</Color>
+	</Item>
+	<Item name="TableFooterTextColor">
+		<Color>#383838</Color>
+	</Item>
+	<Item name="ReportHeaderBackColor">
+		<Color>#F6F5EE</Color>
+	</Item>
+	<Item name="ReportGroup1BackColor">
+		<Color>#E1DFD5</Color>
+	</Item>
+	<Item name="ReportGroup2BackColor">
+		<Color>#F6F5EE</Color>
+	</Item>
+	<Item name="ReportLineColor">
+		<Color>#CCCCCC</Color>
+	</Item>
+	<Item name="ActivityColor">
+		<Color>#C5E91C</Color>
+	</Item>
+	<Item name="AccentColor">
+		<Color>#C5E91C</Color>
+	</Item>
+	<Item name="NavigationColor">
+		<Color>#F6F5EE</Color>
+	</Item>
+	<Item name="AuxiliaryNavigationColor">
+		<Color>#929397</Color>
+	</Item>
+	<Item name="ImportantColor">
+		<Color>#383838</Color>
+	</Item>
+</Style>

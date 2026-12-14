@@ -18,6 +18,8 @@
 				<xr:Item xsi:type="xr:MDObjectRef">Catalog.Клиенты</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Catalog.СегментыКлиентов</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.ВыгрузкаКлиентовВMailForge</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.НастройкаЗагрузкиИзMailForge</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.НастройкиПодключенияMailForge</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>
