@@ -1,0 +1,20 @@
+meta {
+  name: Version not found (404)
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/api/templates/{{templateId}}/versions/999
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+  res.body.code: eq NOT_FOUND
+}
+
+docs {
+  Пример ошибки: такой версии у шаблона нет. 404 NOT_FOUND.
+}

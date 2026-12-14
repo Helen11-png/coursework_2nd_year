@@ -1,0 +1,20 @@
+meta {
+  name: Versions
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/api/templates/{{templateId}}/versions
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}
+
+docs {
+  Версии шаблона, новые сверху, без текста письма. Версия создаётся при создании кампании, поэтому для нового шаблона список пустой.
+}

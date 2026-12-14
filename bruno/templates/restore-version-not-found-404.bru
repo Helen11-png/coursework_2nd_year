@@ -1,0 +1,20 @@
+meta {
+  name: Restore version not found (404)
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/api/templates/{{templateId}}/versions/999/restore
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+  res.body.code: eq NOT_FOUND
+}
+
+docs {
+  Пример ошибки: у шаблона нет такой версии. 404 NOT_FOUND. Успешный возврат к версии в Bruno не показать, потому что версии появляются при создании кампании, он проверяется автотестом.
+}
