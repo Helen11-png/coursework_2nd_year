@@ -407,4 +407,42 @@ class ClientImportApiTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.acceptedRows").value(1));
     }
+
+    // ---------- аудит ----------
+
+    @Test
+    void importWritesAuditRecordButDryRunAndRepeatDoNot() throws Exception {
+        String body = request("req-audit", """
+                [{"email": "audit.ok@example.com", "consent": true},
+                 {"email": "bad", "consent": true}]
+                """);
+        String auditSql = "SELECT count(*) FROM audit_log "
+                + "WHERE action = 'CLIENTS_IMPORTED' AND entity_type = 'IMPORT_BATCH'";
+        int before = count(auditSql);
+
+        // проверка без записи ничего не меняет, значит, и в аудит не пишет
+        postImport(body, true).andExpect(status().isOk());
+        assertThat(count(auditSql)).isEqualTo(before);
+
+        String report = postImport(body, false)
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        long batchId = json.readTree(report).get("importBatchId").longValue();
+
+        assertThat(count(auditSql)).isEqualTo(before + 1);
+        Map<String, Object> record = jdbc.queryForMap("""
+                SELECT user_id, details->>'source' AS source, details->>'total' AS total,
+                       details->>'accepted' AS accepted, details->>'rejected' AS rejected
+                FROM audit_log WHERE action = 'CLIENTS_IMPORTED' AND entity_id = ?
+                """, batchId);
+        assertThat(record.get("user_id")).isEqualTo(adminId);
+        assertThat(record.get("source")).isEqualTo("1C");
+        assertThat(record.get("total")).isEqualTo("2");
+        assertThat(record.get("accepted")).isEqualTo("1");
+        assertThat(record.get("rejected")).isEqualTo("1");
+
+        // повтор с тем же requestId возвращает прежний отчёт и ничего не меняет, в том числе в аудите
+        postImport(body, false).andExpect(status().isOk());
+        assertThat(count(auditSql)).isEqualTo(before + 1);
+    }
 }

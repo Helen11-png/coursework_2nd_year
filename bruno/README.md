@@ -60,6 +60,7 @@
 | clients | Get not found (404) | 404 `NOT_FOUND` |
 | clients | Import dry run | 200, `dryRun: true`, 1 принят, 2 отклонены, в базе ничего не меняется |
 | clients | Import | 200, тот же отчёт с `importBatchId`; повтор с тем же `requestId` возвращает его без изменений |
+| clients | Import audit | 200, последняя запись `CLIENTS_IMPORTED` в журнале аудита (только ADMIN) |
 | segments | Create | 201, id запоминается в `segmentId` |
 | segments | List | 200, массив без пагинации |
 | segments | Get | 200 |

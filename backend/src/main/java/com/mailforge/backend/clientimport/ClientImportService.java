@@ -15,6 +15,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.mailforge.backend.audit.AuditService;
 import com.mailforge.backend.client.Client;
 import com.mailforge.backend.client.ClientRepository;
 import com.mailforge.backend.common.ApiException;
@@ -37,6 +38,7 @@ public class ClientImportService {
     /** Сколько email отправляем в базу одним запросом при поиске существующих клиентов. */
     private static final int LOOKUP_CHUNK = 1_000;
 
+    private final AuditService audit;
     private final ClientRepository clients;
     private final SegmentRepository segments;
     private final ImportBatchRepository batches;
@@ -44,8 +46,9 @@ public class ClientImportService {
     private final JdbcTemplate jdbc;
     private final JsonMapper json;
 
-    public ClientImportService(ClientRepository clients, SegmentRepository segments, ImportBatchRepository batches,
+    public ClientImportService(AuditService audit, ClientRepository clients, SegmentRepository segments, ImportBatchRepository batches,
                                CurrentUserProvider currentUser, JdbcTemplate jdbc, JsonMapper json) {
+        this.audit = audit;
         this.clients = clients;
         this.segments = segments;
         this.batches = batches;
@@ -95,6 +98,11 @@ public class ClientImportService {
                 rows.size(), accepted.size(), errors.size(), errors);
         batch.complete(accepted.size(), errors.size(), json.writeValueAsString(report));
         batches.flush();
+
+        audit.record("CLIENTS_IMPORTED", "IMPORT_BATCH", batch.getId(),
+                Map.of("source", request.source(), "total", rows.size(),
+                        "accepted", accepted.size(), "rejected", errors.size()));
+
         return report;
     }
 
