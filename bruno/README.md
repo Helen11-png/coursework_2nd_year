@@ -43,6 +43,9 @@
 | templates | Create malformed JSON (400) | 400 `MALFORMED_REQUEST` |
 | templates | Get not found (404) | 404 `NOT_FOUND` |
 | templates | Get invalid id (400) | 400 `INVALID_PARAMETER` |
+| templates | Versions | 200, список версий шаблона, новые сверху (у нового шаблона пустой) |
+| templates | Version not found (404) | 404 `NOT_FOUND` |
+| templates | Restore version not found (404) | 404 `NOT_FOUND` |
 | clients | Create | 201, email нормализован, id и email запоминаются |
 | clients | List | 200, страница (`items`, `page`, `size`, `totalElements`, `totalPages`) |
 | clients | List search | 200, поиск `q` по email и имени |
@@ -82,5 +85,5 @@
 В каждом запросе есть проверки (вкладка **Assert**): после отправки Bruno показывает, прошли они или нет.
 Формат ошибок и пагинации описан в `docs/api-errors.md`, вход в систему в `docs/auth.md`.
 
-Не показано в Bruno: `409 SEGMENT_IN_USE` (сегмент используется в кампании), потому что API кампаний ещё нет.
+Не показано в Bruno: `409 SEGMENT_IN_USE` (сегмент используется в кампании) и успешный возврат шаблона к версии. Оба случая требуют кампании, а запросов к кампаниям в этой коллекции пока нет (версия шаблона появляется при создании кампании). Оба случая проверяются автотестами.
 Чтобы увидеть `401 UNAUTHORIZED`, выполните `Logout`, а затем любой запрос.
