@@ -99,11 +99,6 @@
   font-size: 24px;
 }
 
-.clients-table-wrapper {
-  width: 100%;
-  overflow-x: auto;
-}
-
 .clients-table {
   width: 100%;
   border-collapse: collapse;
@@ -134,7 +129,6 @@
 
 /* Переключение страниц */
 .clients-pagination {
-  display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
