@@ -189,7 +189,7 @@
 			<MobileApplicationURLs/>
 			<MainClientApplicationWindowMode>Normal</MainClientApplicationWindowMode>
 			<DefaultInterface/>
-			<DefaultStyle/>
+			<DefaultStyle>Style.ОсновнойMailForge</DefaultStyle>
 			<DefaultLanguage>Language.Русский</DefaultLanguage>
 			<BriefInformation/>
 			<DetailedInformation/>
@@ -207,11 +207,28 @@
 		<ChildObjects>
 			<Language>Русский</Language>
 			<Subsystem>MailForge</Subsystem>
+			<StyleItem>MailForgeАкцент</StyleItem>
+			<StyleItem>MailForgeТекст</StyleItem>
+			<StyleItem>MailForgeТёмный</StyleItem>
+			<StyleItem>MailForgeТекстНаТёмном</StyleItem>
+			<StyleItem>MailForgeФон</StyleItem>
+			<StyleItem>MailForgeРамка</StyleItem>
+			<StyleItem>MailForgeВспомогательныйТекст</StyleItem>
+			<StyleItem>MailForgeОшибка</StyleItem>
+			<StyleItem>MailForgeФонОшибки</StyleItem>
+			<Style>ОсновнойMailForge</Style>
 			<CommonModule>ВыгрузкаКлиентовMailForge</CommonModule>
 			<CommonModule>ТестовыеДанныеMailForge</CommonModule>
+			<CommonModule>СервисAPIMailForge</CommonModule>
+			<CommonModule>ЗагрузкаКлиентовMailForge</CommonModule>
+			<HTTPService>MailForgeAPI</HTTPService>
+			<ScheduledJob>ЗагрузкаКлиентовИзMailForge</ScheduledJob>
+			<Constant>НастройкиОбменаMailForge</Constant>
 			<Catalog>СегментыКлиентов</Catalog>
 			<Catalog>Клиенты</Catalog>
 			<DataProcessor>ВыгрузкаКлиентовВMailForge</DataProcessor>
+			<DataProcessor>НастройкаЗагрузкиИзMailForge</DataProcessor>
+			<DataProcessor>НастройкиПодключенияMailForge</DataProcessor>
 		</ChildObjects>
 	</Configuration>
 </MetaDataObject>
