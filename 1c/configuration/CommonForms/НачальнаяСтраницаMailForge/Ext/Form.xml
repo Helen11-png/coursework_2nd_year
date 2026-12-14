@@ -1,0 +1,751 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<CommandBarLocation>None</CommandBarLocation>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Шапка" id="101">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ШапкаРасширеннаяПодсказка" id="102"/>
+			<ChildItems>
+				<LabelDecoration name="Заголовок" id="103">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<HorizontalStretch>true</HorizontalStretch>
+					<TextColor>style:MailForgeТекст</TextColor>
+					<Font ref="sys:DefaultGUIFont" height="15" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>MailForge: клиенты и обмен</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ЗаголовокКонтекстноеМеню" id="104"/>
+					<ExtendedTooltip name="ЗаголовокРасширеннаяПодсказка" id="105"/>
+				</LabelDecoration>
+				<LabelDecoration name="ДатаОбновления" id="106">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<TextColor>style:MailForgeВспомогательныйТекст</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content> </v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalAlign>Right</HorizontalAlign>
+					<ContextMenu name="ДатаОбновленияКонтекстноеМеню" id="107"/>
+					<ExtendedTooltip name="ДатаОбновленияРасширеннаяПодсказка" id="108"/>
+				</LabelDecoration>
+				<LabelDecoration name="ОбновитьСсылка" id="109">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обновить</v8:content>
+						</v8:item>
+					</Title>
+					<Hyperlink>true</Hyperlink>
+					<ContextMenu name="ОбновитьСсылкаКонтекстноеМеню" id="110"/>
+					<ExtendedTooltip name="ОбновитьСсылкаРасширеннаяПодсказка" id="111"/>
+					<Events>
+						<Event name="Click">ОбновитьСсылкаНажатие</Event>
+					</Events>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Плитки" id="112">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показатели</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ПлиткиРасширеннаяПодсказка" id="113"/>
+			<ChildItems>
+				<UsualGroup name="ПлиткаВсего" id="114">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Клиентов в базе</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Group>Vertical</Group>
+					<Representation>NormalSeparation</Representation>
+					<ShowTitle>false</ShowTitle>
+					<BackColor>style:MailForgeТёмный</BackColor>
+					<ExtendedTooltip name="ПлиткаВсегоРасширеннаяПодсказка" id="115"/>
+					<ChildItems>
+						<LabelDecoration name="ВсегоПодпись" id="116">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeТекстНаТёмном</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Клиентов в базе</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ВсегоПодписьКонтекстноеМеню" id="117"/>
+							<ExtendedTooltip name="ВсегоПодписьРасширеннаяПодсказка" id="118"/>
+						</LabelDecoration>
+						<LabelDecoration name="ВсегоЧисло" id="119">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeТекстНаТёмном</TextColor>
+							<Font ref="sys:DefaultGUIFont" height="22" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>0</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ВсегоЧислоКонтекстноеМеню" id="120"/>
+							<ExtendedTooltip name="ВсегоЧислоРасширеннаяПодсказка" id="121"/>
+						</LabelDecoration>
+						<LabelDecoration name="ВсегоПояснение" id="122">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeТекстНаТёмном</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content> </v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ВсегоПояснениеКонтекстноеМеню" id="123"/>
+							<ExtendedTooltip name="ВсегоПояснениеРасширеннаяПодсказка" id="124"/>
+						</LabelDecoration>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ПлиткаСогласие" id="125">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Согласны на рассылку</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Group>Vertical</Group>
+					<Representation>NormalSeparation</Representation>
+					<ShowTitle>false</ShowTitle>
+					<BackColor>style:MailForgeФон</BackColor>
+					<ExtendedTooltip name="ПлиткаСогласиеРасширеннаяПодсказка" id="126"/>
+					<ChildItems>
+						<LabelDecoration name="СогласиеПодпись" id="127">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeВспомогательныйТекст</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Согласны на рассылку</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="СогласиеПодписьКонтекстноеМеню" id="128"/>
+							<ExtendedTooltip name="СогласиеПодписьРасширеннаяПодсказка" id="129"/>
+						</LabelDecoration>
+						<LabelDecoration name="СогласиеЧисло" id="130">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeТекст</TextColor>
+							<Font ref="sys:DefaultGUIFont" height="22" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>0</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="СогласиеЧислоКонтекстноеМеню" id="131"/>
+							<ExtendedTooltip name="СогласиеЧислоРасширеннаяПодсказка" id="132"/>
+						</LabelDecoration>
+						<LabelDecoration name="СогласиеПояснение" id="133">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeВспомогательныйТекст</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content> </v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="СогласиеПояснениеКонтекстноеМеню" id="134"/>
+							<ExtendedTooltip name="СогласиеПояснениеРасширеннаяПодсказка" id="135"/>
+						</LabelDecoration>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ПлиткаСегменты" id="136">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сегментов</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Group>Vertical</Group>
+					<Representation>NormalSeparation</Representation>
+					<ShowTitle>false</ShowTitle>
+					<BackColor>style:MailForgeФон</BackColor>
+					<ExtendedTooltip name="ПлиткаСегментыРасширеннаяПодсказка" id="137"/>
+					<ChildItems>
+						<LabelDecoration name="СегментыПодпись" id="138">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeВспомогательныйТекст</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сегментов</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="СегментыПодписьКонтекстноеМеню" id="139"/>
+							<ExtendedTooltip name="СегментыПодписьРасширеннаяПодсказка" id="140"/>
+						</LabelDecoration>
+						<LabelDecoration name="СегментыЧисло" id="141">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeТекст</TextColor>
+							<Font ref="sys:DefaultGUIFont" height="22" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>0</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="СегментыЧислоКонтекстноеМеню" id="142"/>
+							<ExtendedTooltip name="СегментыЧислоРасширеннаяПодсказка" id="143"/>
+						</LabelDecoration>
+						<LabelDecoration name="СегментыПояснение" id="144">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeВспомогательныйТекст</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content> </v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="СегментыПояснениеКонтекстноеМеню" id="145"/>
+							<ExtendedTooltip name="СегментыПояснениеРасширеннаяПодсказка" id="146"/>
+						</LabelDecoration>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ПлиткаВнимание" id="147">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Требуют внимания</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Group>Vertical</Group>
+					<Representation>NormalSeparation</Representation>
+					<ShowTitle>false</ShowTitle>
+					<BackColor>style:MailForgeФон</BackColor>
+					<ExtendedTooltip name="ПлиткаВниманиеРасширеннаяПодсказка" id="148"/>
+					<ChildItems>
+						<LabelDecoration name="ВниманиеПодпись" id="149">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeВспомогательныйТекст</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Требуют внимания</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ВниманиеПодписьКонтекстноеМеню" id="150"/>
+							<ExtendedTooltip name="ВниманиеПодписьРасширеннаяПодсказка" id="151"/>
+						</LabelDecoration>
+						<LabelDecoration name="ВниманиеЧисло" id="152">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeТекст</TextColor>
+							<Font ref="sys:DefaultGUIFont" height="22" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>0</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ВниманиеЧислоКонтекстноеМеню" id="153"/>
+							<ExtendedTooltip name="ВниманиеЧислоРасширеннаяПодсказка" id="154"/>
+						</LabelDecoration>
+						<LabelDecoration name="ВниманиеПояснение" id="155">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeВспомогательныйТекст</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content> </v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ВниманиеПояснениеКонтекстноеМеню" id="156"/>
+							<ExtendedTooltip name="ВниманиеПояснениеРасширеннаяПодсказка" id="157"/>
+						</LabelDecoration>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Середина" id="158">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Середина</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="СерединаРасширеннаяПодсказка" id="159"/>
+			<ChildItems>
+				<UsualGroup name="БлокСегменты" id="160">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Клиенты по сегментам</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Group>Vertical</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="БлокСегментыРасширеннаяПодсказка" id="161"/>
+					<ChildItems>
+						<LabelDecoration name="СегментыЗаголовок" id="162">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeТекст</TextColor>
+							<Font ref="sys:DefaultGUIFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Клиенты по сегментам</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="СегментыЗаголовокКонтекстноеМеню" id="163"/>
+							<ExtendedTooltip name="СегментыЗаголовокРасширеннаяПодсказка" id="164"/>
+						</LabelDecoration>
+						<ChartField name="ДиаграммаСегментов" id="165">
+							<DataPath>ДиаграммаСегментов</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<Height>9</Height>
+							<ContextMenu name="ДиаграммаСегментовКонтекстноеМеню" id="166"/>
+							<ExtendedTooltip name="ДиаграммаСегментовРасширеннаяПодсказка" id="167"/>
+						</ChartField>
+						<LabelDecoration name="СегментовНет" id="168">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeВспомогательныйТекст</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сегментов пока нет. Они появятся после заполнения тестовыми клиентами или загрузки из MailForge.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="СегментовНетКонтекстноеМеню" id="169"/>
+							<ExtendedTooltip name="СегментовНетРасширеннаяПодсказка" id="170"/>
+						</LabelDecoration>
+						<LabelDecoration name="ОткрытьОтчетСсылка" id="171">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Подробнее в отчёте «Клиенты MailForge»</v8:content>
+								</v8:item>
+							</Title>
+							<Hyperlink>true</Hyperlink>
+							<ContextMenu name="ОткрытьОтчетСсылкаКонтекстноеМеню" id="172"/>
+							<ExtendedTooltip name="ОткрытьОтчетСсылкаРасширеннаяПодсказка" id="173"/>
+							<Events>
+								<Event name="Click">ОткрытьОтчетСсылкаНажатие</Event>
+							</Events>
+						</LabelDecoration>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="БлокОбмен" id="174">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обмен с MailForge</v8:content>
+						</v8:item>
+					</Title>
+					<Width>45</Width>
+					<HorizontalStretch>false</HorizontalStretch>
+					<Group>Vertical</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="БлокОбменРасширеннаяПодсказка" id="175"/>
+					<ChildItems>
+						<LabelDecoration name="ОбменЗаголовок" id="176">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeТекст</TextColor>
+							<Font ref="sys:DefaultGUIFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Обмен с MailForge</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ОбменЗаголовокКонтекстноеМеню" id="177"/>
+							<ExtendedTooltip name="ОбменЗаголовокРасширеннаяПодсказка" id="178"/>
+						</LabelDecoration>
+						<LabelDecoration name="ПодключениеПодпись" id="179">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeВспомогательныйТекст</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Подключение</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ПодключениеПодписьКонтекстноеМеню" id="180"/>
+							<ExtendedTooltip name="ПодключениеПодписьРасширеннаяПодсказка" id="181"/>
+						</LabelDecoration>
+						<LabelDecoration name="ПодключениеТекст" id="182">
+							<Width>45</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeТекст</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content> </v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ПодключениеТекстКонтекстноеМеню" id="183"/>
+							<ExtendedTooltip name="ПодключениеТекстРасширеннаяПодсказка" id="184"/>
+						</LabelDecoration>
+						<LabelDecoration name="АвтозагрузкаПодпись" id="185">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeВспомогательныйТекст</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Автозагрузка новых клиентов</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="АвтозагрузкаПодписьКонтекстноеМеню" id="186"/>
+							<ExtendedTooltip name="АвтозагрузкаПодписьРасширеннаяПодсказка" id="187"/>
+						</LabelDecoration>
+						<LabelDecoration name="АвтозагрузкаТекст" id="188">
+							<Width>45</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeТекст</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content> </v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="АвтозагрузкаТекстКонтекстноеМеню" id="189"/>
+							<ExtendedTooltip name="АвтозагрузкаТекстРасширеннаяПодсказка" id="190"/>
+						</LabelDecoration>
+						<LabelDecoration name="ЗагрузкаПодпись" id="191">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeВспомогательныйТекст</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Последняя загрузка из MailForge</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ЗагрузкаПодписьКонтекстноеМеню" id="192"/>
+							<ExtendedTooltip name="ЗагрузкаПодписьРасширеннаяПодсказка" id="193"/>
+						</LabelDecoration>
+						<LabelDecoration name="ЗагрузкаТекст" id="194">
+							<Width>45</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeТекст</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content> </v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ЗагрузкаТекстКонтекстноеМеню" id="195"/>
+							<ExtendedTooltip name="ЗагрузкаТекстРасширеннаяПодсказка" id="196"/>
+						</LabelDecoration>
+						<LabelDecoration name="ВыгрузкаПодпись" id="197">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeВспомогательныйТекст</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Последняя отправка в MailForge</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ВыгрузкаПодписьКонтекстноеМеню" id="198"/>
+							<ExtendedTooltip name="ВыгрузкаПодписьРасширеннаяПодсказка" id="199"/>
+						</LabelDecoration>
+						<LabelDecoration name="ВыгрузкаТекст" id="200">
+							<Width>45</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<TextColor>style:MailForgeТекст</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content> </v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ВыгрузкаТекстКонтекстноеМеню" id="201"/>
+							<ExtendedTooltip name="ВыгрузкаТекстРасширеннаяПодсказка" id="202"/>
+						</LabelDecoration>
+						<Button name="ОтправитьКнопка" id="203">
+							<Type>UsualButton</Type>
+							<Width>28</Width>
+							<CommandName>Form.Command.ОтправитьВMailForge</CommandName>
+							<TextColor>style:MailForgeТекстНаТёмном</TextColor>
+							<BackColor>style:MailForgeТёмный</BackColor>
+							<BorderColor>style:MailForgeТёмный</BorderColor>
+							<ExtendedTooltip name="ОтправитьКнопкаРасширеннаяПодсказка" id="204"/>
+						</Button>
+						<Button name="ЗагрузитьКнопка" id="205">
+							<Type>UsualButton</Type>
+							<Width>28</Width>
+							<CommandName>Form.Command.ЗагрузитьИзMailForge</CommandName>
+							<TextColor>style:MailForgeТекстНаТёмном</TextColor>
+							<BackColor>style:MailForgeТёмный</BackColor>
+							<BorderColor>style:MailForgeТёмный</BorderColor>
+							<ExtendedTooltip name="ЗагрузитьКнопкаРасширеннаяПодсказка" id="206"/>
+						</Button>
+						<Button name="НастройкиКнопка" id="207">
+							<Type>UsualButton</Type>
+							<Width>28</Width>
+							<CommandName>Form.Command.НастройкиПодключения</CommandName>
+							<TextColor>style:MailForgeТекст</TextColor>
+							<BackColor>style:MailForgeФон</BackColor>
+							<BorderColor>style:MailForgeРамка</BorderColor>
+							<ExtendedTooltip name="НастройкиКнопкаРасширеннаяПодсказка" id="208"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="БлокВнимание" id="209">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Требуют внимания</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>Vertical</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="БлокВниманиеРасширеннаяПодсказка" id="210"/>
+			<ChildItems>
+				<LabelDecoration name="ВниманиеЗаголовок" id="211">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<TextColor>style:MailForgeТекст</TextColor>
+					<Font ref="sys:DefaultGUIFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Требуют внимания перед отправкой</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ВниманиеЗаголовокКонтекстноеМеню" id="212"/>
+					<ExtendedTooltip name="ВниманиеЗаголовокРасширеннаяПодсказка" id="213"/>
+				</LabelDecoration>
+				<LabelDecoration name="ВниманиеБезПочты" id="214">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<TextColor>style:MailForgeОшибка</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content> </v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ВниманиеБезПочтыКонтекстноеМеню" id="215"/>
+					<ExtendedTooltip name="ВниманиеБезПочтыРасширеннаяПодсказка" id="216"/>
+				</LabelDecoration>
+				<LabelDecoration name="ВниманиеНеверныйАдрес" id="217">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<TextColor>style:MailForgeОшибка</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content> </v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ВниманиеНеверныйАдресКонтекстноеМеню" id="218"/>
+					<ExtendedTooltip name="ВниманиеНеверныйАдресРасширеннаяПодсказка" id="219"/>
+				</LabelDecoration>
+				<LabelDecoration name="ВниманиеСогласиеБезДаты" id="220">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<TextColor>style:MailForgeОшибка</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content> </v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ВниманиеСогласиеБезДатыКонтекстноеМеню" id="221"/>
+					<ExtendedTooltip name="ВниманиеСогласиеБезДатыРасширеннаяПодсказка" id="222"/>
+				</LabelDecoration>
+				<LabelDecoration name="ВниманиеБезСегмента" id="223">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<TextColor>style:MailForgeВспомогательныйТекст</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content> </v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ВниманиеБезСегментаКонтекстноеМеню" id="224"/>
+					<ExtendedTooltip name="ВниманиеБезСегментаРасширеннаяПодсказка" id="225"/>
+				</LabelDecoration>
+				<LabelDecoration name="ВниманиеВсеХорошо" id="226">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<TextColor>style:MailForgeТекст</TextColor>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Всё в порядке: у всех клиентов корректный e-mail и заполнена дата согласия.</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ВниманиеВсеХорошоКонтекстноеМеню" id="227"/>
+					<ExtendedTooltip name="ВниманиеВсеХорошоРасширеннаяПодсказка" id="228"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Ссылки" id="229">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Быстрые ссылки</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>AlwaysHorizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="СсылкиРасширеннаяПодсказка" id="230"/>
+			<ChildItems>
+				<LabelDecoration name="КлиентыСсылка" id="231">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Клиенты</v8:content>
+						</v8:item>
+					</Title>
+					<Hyperlink>true</Hyperlink>
+					<ContextMenu name="КлиентыСсылкаКонтекстноеМеню" id="232"/>
+					<ExtendedTooltip name="КлиентыСсылкаРасширеннаяПодсказка" id="233"/>
+					<Events>
+						<Event name="Click">КлиентыСсылкаНажатие</Event>
+					</Events>
+				</LabelDecoration>
+				<LabelDecoration name="СегментыСсылка" id="234">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сегменты</v8:content>
+						</v8:item>
+					</Title>
+					<Hyperlink>true</Hyperlink>
+					<ContextMenu name="СегментыСсылкаКонтекстноеМеню" id="235"/>
+					<ExtendedTooltip name="СегментыСсылкаРасширеннаяПодсказка" id="236"/>
+					<Events>
+						<Event name="Click">СегментыСсылкаНажатие</Event>
+					</Events>
+				</LabelDecoration>
+				<LabelDecoration name="ОтчетСсылка" id="237">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отчёт «Клиенты MailForge»</v8:content>
+						</v8:item>
+					</Title>
+					<Hyperlink>true</Hyperlink>
+					<ContextMenu name="ОтчетСсылкаКонтекстноеМеню" id="238"/>
+					<ExtendedTooltip name="ОтчетСсылкаРасширеннаяПодсказка" id="239"/>
+					<Events>
+						<Event name="Click">ОткрытьОтчетСсылкаНажатие</Event>
+					</Events>
+				</LabelDecoration>
+				<LabelDecoration name="НастройкаЗагрузкиСсылка" id="240">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Настройка автозагрузки</v8:content>
+						</v8:item>
+					</Title>
+					<Hyperlink>true</Hyperlink>
+					<ContextMenu name="НастройкаЗагрузкиСсылкаКонтекстноеМеню" id="241"/>
+					<ExtendedTooltip name="НастройкаЗагрузкиСсылкаРасширеннаяПодсказка" id="242"/>
+					<Events>
+						<Event name="Click">НастройкаЗагрузкиСсылкаНажатие</Event>
+					</Events>
+				</LabelDecoration>
+				<LabelDecoration name="ТестовыеДанныеСсылка" id="243">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заполнить тестовыми клиентами</v8:content>
+						</v8:item>
+					</Title>
+					<Hyperlink>true</Hyperlink>
+					<ContextMenu name="ТестовыеДанныеСсылкаКонтекстноеМеню" id="244"/>
+					<ExtendedTooltip name="ТестовыеДанныеСсылкаРасширеннаяПодсказка" id="245"/>
+					<Events>
+						<Event name="Click">ТестовыеДанныеСсылкаНажатие</Event>
+					</Events>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="ДиаграммаСегментов" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Клиенты по сегментам</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:d5p1="http://v8.1c.ru/8.2/data/chart">d5p1:Chart</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОтправитьВMailForge" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить клиентов в MailForge</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ОтправитьВMailForge</Action>
+		</Command>
+		<Command name="ЗагрузитьИзMailForge" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить новых из MailForge</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ЗагрузитьИзMailForge</Action>
+		</Command>
+		<Command name="НастройкиПодключения" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки подключения</v8:content>
+				</v8:item>
+			</Title>
+			<Action>НастройкиПодключения</Action>
+		</Command>
+	</Commands>
+</Form>
